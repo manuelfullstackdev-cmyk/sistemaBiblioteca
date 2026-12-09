@@ -1,0 +1,28 @@
+<div class="modal fade" id="new-record-modal" tabindex="-1" aria-labelledby="new-record-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="new-record-form" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="new-record-title">Nuevo registro bibliográfico</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="field mb-3">
+            <label class="form-label" for="new-bib-title">Título principal (245 $a)</label>
+            <input id="new-bib-title" name="title" class="form-control" required minlength="4" maxlength="240" placeholder="Título de la obra">
+            <div class="invalid-feedback">Indique un título de al menos 4 caracteres.</div>
+          </div>
+          <div class="field">
+            <label class="form-label" for="new-bib-author">Autor principal (100 $a)</label>
+            <input id="new-bib-author" name="author" class="form-control" required minlength="3" maxlength="120" placeholder="Apellido, Nombre">
+            <div class="invalid-feedback">Indique el autor principal.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><span data-icon="plus"></span><span>Crear registro</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

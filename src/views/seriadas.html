@@ -1,0 +1,38 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <span class="tag tag-teal">ISSN · Predicción de fascículos</span>
+  </div>
+</header>
+
+{{> module-kpis}}
+
+<div class="d-flex flex-column gap-3">
+  {{#each publicaciones}}
+  <section class="layer" aria-labelledby="serial-{{issn}}">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="serial-{{issn}}">{{title}}</h2>
+        <p class="helper-text mb-0">ISSN {{issn}} · {{vendor}} · {{frequency}} · {{branch}}</p>
+      </div>
+      <span class="mono-label">{{pattern}}</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2" style="row-gap:var(--space-sm);">
+      {{#each issues}}
+      <div class="issue-cell {{clase}}">
+        <span>{{label}}</span>
+        <span class="mono-label">{{state}}</span>
+        <div class="d-flex gap-1 mt-1">
+          {{#if puedeRecibir}}<button type="button" class="btn btn-ghost btn-compact" data-action="receive" data-issn="{{../issn}}" data-label="{{label}}">Recibir</button>{{/if}}
+          {{#if puedeReclamar}}<button type="button" class="btn btn-ghost btn-compact" data-action="claim" data-issn="{{../issn}}" data-label="{{label}}">Reclamar</button>{{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <p class="helper-text mt-2 mb-0">Último fascículo recibido: {{ultimoRecibido}} · Faltantes: {{faltantes}}</p>
+  </section>
+  {{/each}}
+</div>

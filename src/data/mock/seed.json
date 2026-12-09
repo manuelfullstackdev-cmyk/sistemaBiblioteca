@@ -1,0 +1,1532 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T10:45:00",
+  "activeModule": "circulacion",
+  "activeBranch": "ALL",
+  "ssoProfile": "admin",
+  "subTabs": {
+    "circulacion": "desk",
+    "catalogacion": "marc",
+    "adquisiciones": "orders",
+    "usuarios": "directory",
+    "repositorio": "viewer",
+    "conectores": "sip2"
+  },
+  "settings": {
+    "libraryName": "Bibliocore LSP",
+    "consortiumName": "Consorcio Metropolitano",
+    "maxFineBlock": 10,
+    "dueSoonDays": 3,
+    "holidays": [
+      "2026-01-01",
+      "2026-02-02",
+      "2026-03-16",
+      "2026-04-02",
+      "2026-05-01",
+      "2026-09-16",
+      "2026-11-02",
+      "2026-11-16",
+      "2026-12-12",
+      "2026-12-25",
+      "2027-01-01"
+    ],
+    "loanPeriodNotice": "Los vencimientos se ajustan al calendario de días cerrados del consorcio."
+  },
+  "analytics": [
+    {
+      "month": "2026-01",
+      "physical": 1840,
+      "electronic": 2310
+    },
+    {
+      "month": "2026-02",
+      "physical": 1725,
+      "electronic": 2480
+    },
+    {
+      "month": "2026-03",
+      "physical": 2105,
+      "electronic": 2780
+    },
+    {
+      "month": "2026-04",
+      "physical": 1980,
+      "electronic": 3010
+    },
+    {
+      "month": "2026-05",
+      "physical": 2240,
+      "electronic": 3260
+    },
+    {
+      "month": "2026-06",
+      "physical": 1610,
+      "electronic": 2890
+    },
+    {
+      "month": "2026-07",
+      "physical": 1320,
+      "electronic": 2440
+    },
+    {
+      "month": "2026-08",
+      "physical": 1460,
+      "electronic": 2610
+    },
+    {
+      "month": "2026-09",
+      "physical": 2350,
+      "electronic": 3420
+    },
+    {
+      "month": "2026-10",
+      "physical": 2480,
+      "electronic": 3610
+    },
+    {
+      "month": "2026-11",
+      "physical": 2310,
+      "electronic": 3540
+    },
+    {
+      "month": "2026-12",
+      "physical": 1420,
+      "electronic": 2280
+    }
+  ],
+  "branches": [
+    {
+      "code": "ALL",
+      "name": "Consorcio Metropolitano (5 Sedes)",
+      "short": "Consorcio",
+      "budgetTotal": 485000,
+      "parent": null
+    },
+    {
+      "code": "CEN",
+      "name": "Biblioteca Central Campus Norte",
+      "short": "Central Norte",
+      "budgetTotal": 210000,
+      "parent": "ALL"
+    },
+    {
+      "code": "CIE",
+      "name": "Facultad de Ciencias e Ingeniería",
+      "short": "Ciencias e Ing.",
+      "budgetTotal": 125000,
+      "parent": "ALL"
+    },
+    {
+      "code": "SAL",
+      "name": "Biblioteca de Ciencias de la Salud",
+      "short": "Salud",
+      "budgetTotal": 95000,
+      "parent": "ALL"
+    },
+    {
+      "code": "HEM",
+      "name": "Hemeroteca y Archivo Histórico",
+      "short": "Hemeroteca",
+      "budgetTotal": 55000,
+      "parent": "ALL"
+    }
+  ],
+  "patrons": [
+    {
+      "id": "PAT-2026-084",
+      "barcode": "PAT-2026-084",
+      "firstName": "Carlos",
+      "lastName": "Mendoza Ríos",
+      "group": "Docente Investigador",
+      "branch": "CEN",
+      "email": "c.mendoza@uni.edu",
+      "sso": "SAML 2.0 / OpenAthens",
+      "status": "Activo",
+      "expirationDate": "2027-08-31",
+      "fines": 0,
+      "loansCount": 1,
+      "gdprAnonymized": false,
+      "createdAt": "2024-08-21"
+    },
+    {
+      "id": "PAT-2026-119",
+      "barcode": "PAT-2026-119",
+      "firstName": "Lucía",
+      "lastName": "Fernández Vega",
+      "group": "Estudiante Posgrado",
+      "branch": "CIE",
+      "email": "l.fernandez@uni.edu",
+      "sso": "OIDC Campus",
+      "status": "Activo",
+      "expirationDate": "2027-06-30",
+      "fines": 4.5,
+      "loansCount": 1,
+      "gdprAnonymized": true,
+      "createdAt": "2025-01-15"
+    },
+    {
+      "id": "PAT-2026-205",
+      "barcode": "PAT-2026-205",
+      "firstName": "Mateo",
+      "lastName": "Rojas Castillo",
+      "group": "Estudiante Grado",
+      "branch": "SAL",
+      "email": "m.rojas@uni.edu",
+      "sso": "OIDC Campus",
+      "status": "Activo",
+      "expirationDate": "2027-07-31",
+      "fines": 0,
+      "loansCount": 0,
+      "gdprAnonymized": true,
+      "createdAt": "2025-08-12"
+    },
+    {
+      "id": "PAT-2026-312",
+      "barcode": "PAT-2026-312",
+      "firstName": "Javier",
+      "lastName": "Morales Pardo",
+      "group": "Estudiante Grado",
+      "branch": "CEN",
+      "email": "j.morales@uni.edu",
+      "sso": "Local",
+      "status": "Bloqueado",
+      "expirationDate": "2027-07-31",
+      "fines": 18,
+      "loansCount": 1,
+      "gdprAnonymized": false,
+      "createdAt": "2025-08-28"
+    },
+    {
+      "id": "PAT-2026-408",
+      "barcode": "PAT-2026-408",
+      "firstName": "Sofía",
+      "lastName": "Alarcón Duarte",
+      "group": "Investigador Externo",
+      "branch": "HEM",
+      "email": "s.alarcon@inst.org",
+      "sso": "OpenAthens",
+      "status": "Activo",
+      "expirationDate": "2027-03-31",
+      "fines": 0,
+      "loansCount": 0,
+      "gdprAnonymized": true,
+      "createdAt": "2026-01-09"
+    }
+  ],
+  "bibRecords": [
+    {
+      "id": "BIB-1001",
+      "title": "Arquitecturas de Plataformas LSP y Microservicios FOLIO",
+      "author": "Liu, Tiewei",
+      "isbn": "9788491234567",
+      "language": "spa",
+      "publication": "Madrid : Ediciones Bibliotecarias, 2024.",
+      "subjects": [
+        "Integrated library systems (Computer systems)",
+        "Microservicios"
+      ],
+      "callNumber": "Z678.9 .L58 2024",
+      "createdAt": "2026-02-11",
+      "updatedAt": "2026-11-20",
+      "marc": {
+        "id": "BIB-1001",
+        "leader": "01142cam a2200313 i 4500",
+        "fields": [
+          {
+            "tag": "001",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "ocn1428990124"
+          },
+          {
+            "tag": "008",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "240510s2024    sp a     b    001 0 spa d"
+          },
+          {
+            "tag": "020",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 9788491234567"
+          },
+          {
+            "tag": "040",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a ES-MaBNE $b spa $e rda $c ES-MaBNE"
+          },
+          {
+            "tag": "100",
+            "ind1": "1",
+            "ind2": " ",
+            "subfields": "$a Liu, Tiewei, $e autor. $0 http://id.loc.gov/authorities/names/no2021098412"
+          },
+          {
+            "tag": "245",
+            "ind1": "1",
+            "ind2": "0",
+            "subfields": "$a Arquitecturas de plataformas LSP y microservicios FOLIO : $b transición desde el SIGB tradicional / $c Tiewei Liu."
+          },
+          {
+            "tag": "264",
+            "ind1": " ",
+            "ind2": "1",
+            "subfields": "$a Madrid : $b Ediciones Bibliotecarias, $c 2024."
+          },
+          {
+            "tag": "300",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 342 páginas : $b ilustraciones ; $c 24 cm."
+          },
+          {
+            "tag": "336",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a texto $b txt $2 rdacontent"
+          },
+          {
+            "tag": "650",
+            "ind1": " ",
+            "ind2": "0",
+            "subfields": "$a Integrated library systems (Computer systems) $0 http://id.loc.gov/authorities/subjects/sh95003216"
+          },
+          {
+            "tag": "650",
+            "ind1": " ",
+            "ind2": "7",
+            "subfields": "$a Microservicios $2 embne"
+          },
+          {
+            "tag": "852",
+            "ind1": "0",
+            "ind2": " ",
+            "subfields": "$b CEN $h Z678.9 $i .L58 2024"
+          },
+          {
+            "tag": "999",
+            "ind1": "f",
+            "ind2": "f",
+            "subfields": "$i 8a4f2c10-folio-instance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BIB-1002",
+      "title": "BIBFRAME 2.0 y Datos Enlazados en Catálogos Académicos",
+      "author": "Breeding, Marshall",
+      "isbn": "9780838949102",
+      "language": "spa",
+      "publication": "Chicago : ALA Editions, 2025.",
+      "subjects": [
+        "Linked data",
+        "BIBFRAME (Conceptual model)"
+      ],
+      "callNumber": "Z666.7 .B74 2025",
+      "createdAt": "2026-03-02",
+      "updatedAt": "2026-10-14",
+      "marc": {
+        "id": "BIB-1002",
+        "leader": "01084cam a2200289 i 4500",
+        "fields": [
+          {
+            "tag": "001",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "ocn1492004511"
+          },
+          {
+            "tag": "008",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "250214s2025    xxu      b    001 0 spa d"
+          },
+          {
+            "tag": "020",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 9780838949102"
+          },
+          {
+            "tag": "100",
+            "ind1": "1",
+            "ind2": " ",
+            "subfields": "$a Breeding, Marshall, $e autor."
+          },
+          {
+            "tag": "245",
+            "ind1": "1",
+            "ind2": "0",
+            "subfields": "$a BIBFRAME 2.0 y datos enlazados en catálogos académicos / $c Marshall Breeding."
+          },
+          {
+            "tag": "264",
+            "ind1": " ",
+            "ind2": "1",
+            "subfields": "$a Chicago : $b ALA Editions, $c 2025."
+          },
+          {
+            "tag": "300",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 288 páginas ; $c 23 cm."
+          },
+          {
+            "tag": "650",
+            "ind1": " ",
+            "ind2": "0",
+            "subfields": "$a Linked data $0 http://id.loc.gov/authorities/subjects/sh2013002090"
+          },
+          {
+            "tag": "852",
+            "ind1": "0",
+            "ind2": " ",
+            "subfields": "$b CIE $h Z666.7 $i .B74 2025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BIB-1003",
+      "title": "Inteligencia Artificial Generativa y Descubrimiento Documental",
+      "author": "Navarro, Elena",
+      "isbn": "9788412345679",
+      "language": "spa",
+      "publication": "Barcelona : Editorial Profesional, 2025.",
+      "subjects": [
+        "Artificial intelligence",
+        "Descubrimiento (Bibliotecas)"
+      ],
+      "callNumber": "ZA4080 .N38 2025",
+      "createdAt": "2026-01-19",
+      "updatedAt": "2026-12-04",
+      "marc": {
+        "id": "BIB-1003",
+        "leader": "01163cam a2200313 i 4500",
+        "fields": [
+          {
+            "tag": "001",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "ocn1501228804"
+          },
+          {
+            "tag": "008",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "251105s2025    sp a     b    001 0 spa d"
+          },
+          {
+            "tag": "020",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 9788412345679"
+          },
+          {
+            "tag": "100",
+            "ind1": "1",
+            "ind2": " ",
+            "subfields": "$a Navarro, Elena, $e autor."
+          },
+          {
+            "tag": "245",
+            "ind1": "1",
+            "ind2": "0",
+            "subfields": "$a Inteligencia artificial generativa y descubrimiento documental / $c Elena Navarro."
+          },
+          {
+            "tag": "264",
+            "ind1": " ",
+            "ind2": "1",
+            "subfields": "$a Barcelona : $b Editorial Profesional, $c 2025."
+          },
+          {
+            "tag": "300",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 264 páginas ; $c 23 cm."
+          },
+          {
+            "tag": "650",
+            "ind1": " ",
+            "ind2": "0",
+            "subfields": "$a Artificial intelligence"
+          },
+          {
+            "tag": "852",
+            "ind1": "0",
+            "ind2": " ",
+            "subfields": "$b CEN $h ZA4080 $i .N38 2025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BIB-1004",
+      "title": "Preservación Digital OAIS, METS y Repositorios Institucionales",
+      "author": "Saadat, Tony",
+      "isbn": "9781783306729",
+      "language": "spa",
+      "publication": "London : Facet Publishing, 2024.",
+      "subjects": [
+        "Digital preservation",
+        "OAIS (Reference model)"
+      ],
+      "callNumber": "ZA4082 .S23 2024",
+      "createdAt": "2025-11-30",
+      "updatedAt": "2026-09-18",
+      "marc": {
+        "id": "BIB-1004",
+        "leader": "01098cam a2200289 i 4500",
+        "fields": [
+          {
+            "tag": "001",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "ocn1488990012"
+          },
+          {
+            "tag": "008",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "240918s2024    enk      b    001 0 spa d"
+          },
+          {
+            "tag": "020",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 9781783306729"
+          },
+          {
+            "tag": "100",
+            "ind1": "1",
+            "ind2": " ",
+            "subfields": "$a Saadat, Tony, $e autor."
+          },
+          {
+            "tag": "245",
+            "ind1": "1",
+            "ind2": "0",
+            "subfields": "$a Preservación digital OAIS, METS y repositorios institucionales / $c Tony Saadat."
+          },
+          {
+            "tag": "264",
+            "ind1": " ",
+            "ind2": "1",
+            "subfields": "$a London : $b Facet Publishing, $c 2024."
+          },
+          {
+            "tag": "300",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 312 páginas ; $c 24 cm."
+          },
+          {
+            "tag": "650",
+            "ind1": " ",
+            "ind2": "0",
+            "subfields": "$a Digital preservation"
+          },
+          {
+            "tag": "852",
+            "ind1": "0",
+            "ind2": " ",
+            "subfields": "$b HEM $h ZA4082 $i .S23 2024"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BIB-1005",
+      "title": "Bioinformática Clínica y Ontologías Biomédicas",
+      "author": "Gómez-Pérez, Asunción",
+      "isbn": "9788498765432",
+      "language": "spa",
+      "publication": "Madrid : Springer, 2025.",
+      "subjects": [
+        "Bioinformatics",
+        "Biomedical ontologies"
+      ],
+      "callNumber": "QH324.2 .G66 2025",
+      "createdAt": "2026-04-08",
+      "updatedAt": "2026-11-27",
+      "marc": {
+        "id": "BIB-1005",
+        "leader": "01132cam a2200289 i 4500",
+        "fields": [
+          {
+            "tag": "001",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "ocn1519902211"
+          },
+          {
+            "tag": "008",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "251127s2025    sp a     b    001 0 spa d"
+          },
+          {
+            "tag": "020",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 9788498765432"
+          },
+          {
+            "tag": "100",
+            "ind1": "1",
+            "ind2": " ",
+            "subfields": "$a Gómez-Pérez, Asunción, $e autor."
+          },
+          {
+            "tag": "245",
+            "ind1": "1",
+            "ind2": "0",
+            "subfields": "$a Bioinformática clínica y ontologías biomédicas / $c Asunción Gómez-Pérez."
+          },
+          {
+            "tag": "264",
+            "ind1": " ",
+            "ind2": "1",
+            "subfields": "$a Madrid : $b Springer, $c 2025."
+          },
+          {
+            "tag": "300",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 402 páginas ; $c 25 cm."
+          },
+          {
+            "tag": "650",
+            "ind1": " ",
+            "ind2": "0",
+            "subfields": "$a Bioinformatics"
+          },
+          {
+            "tag": "852",
+            "ind1": "0",
+            "ind2": " ",
+            "subfields": "$b SAL $h QH324.2 $i .G66 2025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BIB-1006",
+      "title": "Estándares SIP2, NCIP e ISO 18626 en Redes Consorciales",
+      "author": "Field, Jonathan",
+      "isbn": "9780838918528",
+      "language": "spa",
+      "publication": "Chicago : ALA TechSource, 2025.",
+      "subjects": [
+        "SIP2 (Protocol)",
+        "Interlibrary loans"
+      ],
+      "callNumber": "TK5105 .F54 2025",
+      "createdAt": "2026-06-22",
+      "updatedAt": "2026-12-01",
+      "marc": {
+        "id": "BIB-1006",
+        "leader": "01091cam a2200289 i 4500",
+        "fields": [
+          {
+            "tag": "001",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "ocn1527700118"
+          },
+          {
+            "tag": "008",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "251201s2025    ilu      b    001 0 spa d"
+          },
+          {
+            "tag": "020",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 9780838918528"
+          },
+          {
+            "tag": "100",
+            "ind1": "1",
+            "ind2": " ",
+            "subfields": "$a Field, Jonathan, $e autor."
+          },
+          {
+            "tag": "245",
+            "ind1": "1",
+            "ind2": "0",
+            "subfields": "$a Estándares SIP2, NCIP e ISO 18626 en redes consorciales / $c Jonathan Field."
+          },
+          {
+            "tag": "264",
+            "ind1": " ",
+            "ind2": "1",
+            "subfields": "$a Chicago : $b ALA TechSource, $c 2025."
+          },
+          {
+            "tag": "300",
+            "ind1": " ",
+            "ind2": " ",
+            "subfields": "$a 196 páginas ; $c 23 cm."
+          },
+          {
+            "tag": "650",
+            "ind1": " ",
+            "ind2": "0",
+            "subfields": "$a SIP2 (Protocol)"
+          },
+          {
+            "tag": "852",
+            "ind1": "0",
+            "ind2": " ",
+            "subfields": "$b CIE $h TK5105 $i .F54 2025"
+          }
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "ITM-0001",
+      "bibId": "BIB-1001",
+      "barcode": "312090048129",
+      "callNumber": "Z678.9 .L58 2024",
+      "holdingBranchId": "CEN",
+      "locationId": "EST-3A",
+      "itemType": "Monografía",
+      "status": "Prestado",
+      "borrowerId": "PAT-2026-084",
+      "dueDate": "2026-12-23",
+      "renewals": 0,
+      "floatingHome": "CEN",
+      "lastSeenAt": "2026-12-09T09:41:00"
+    },
+    {
+      "id": "ITM-0002",
+      "bibId": "BIB-1002",
+      "barcode": "312090051044",
+      "callNumber": "Z666.7 .B74 2025",
+      "holdingBranchId": "CIE",
+      "locationId": "EST-2B",
+      "itemType": "Monografía",
+      "status": "Disponible",
+      "borrowerId": null,
+      "dueDate": null,
+      "renewals": 0,
+      "floatingHome": "CIE",
+      "lastSeenAt": "2026-12-08T16:10:00"
+    },
+    {
+      "id": "ITM-0003",
+      "bibId": "BIB-1003",
+      "barcode": "312090063901",
+      "callNumber": "ZA4080 .N38 2025",
+      "holdingBranchId": "CEN",
+      "locationId": "RESERVA-24H",
+      "itemType": "Reserva 24h",
+      "status": "Prestado",
+      "borrowerId": "PAT-2026-312",
+      "dueDate": "2026-12-05",
+      "renewals": 1,
+      "floatingHome": "CEN",
+      "lastSeenAt": "2026-12-09T08:12:00"
+    },
+    {
+      "id": "ITM-0004",
+      "bibId": "BIB-1004",
+      "barcode": "312090077210",
+      "callNumber": "ZA4082 .S23 2024",
+      "holdingBranchId": "HEM",
+      "locationId": "EST-1A",
+      "itemType": "Monografía",
+      "status": "Disponible",
+      "borrowerId": null,
+      "dueDate": null,
+      "renewals": 0,
+      "floatingHome": "HEM",
+      "lastSeenAt": "2026-12-07T11:35:00"
+    },
+    {
+      "id": "ITM-0005",
+      "bibId": "BIB-1005",
+      "barcode": "312090088415",
+      "callNumber": "QH324.2 .G66 2025",
+      "holdingBranchId": "SAL",
+      "locationId": "EST-4C",
+      "itemType": "Monografía",
+      "status": "Prestado",
+      "borrowerId": "PAT-2026-119",
+      "dueDate": "2026-12-19",
+      "renewals": 0,
+      "floatingHome": "SAL",
+      "lastSeenAt": "2026-12-09T10:02:00"
+    },
+    {
+      "id": "ITM-0006",
+      "bibId": "BIB-1006",
+      "barcode": "312090091200",
+      "callNumber": "TK5105 .F54 2025",
+      "holdingBranchId": "CIE",
+      "locationId": "LAB-RFID",
+      "itemType": "Equipo RFID",
+      "status": "Disponible",
+      "borrowerId": null,
+      "dueDate": null,
+      "renewals": 0,
+      "floatingHome": "CIE",
+      "lastSeenAt": "2026-12-06T14:20:00"
+    }
+  ],
+  "loans": [
+    {
+      "id": "LN-2026-9001",
+      "itemId": "ITM-0001",
+      "patronId": "PAT-2026-084",
+      "checkoutDate": "2026-11-23",
+      "dueDate": "2026-12-23",
+      "checkinDate": null,
+      "renewals": 0,
+      "checkoutBranchId": "CEN",
+      "fine": 0
+    },
+    {
+      "id": "LN-2026-9002",
+      "itemId": "ITM-0003",
+      "patronId": "PAT-2026-312",
+      "checkoutDate": "2026-12-04",
+      "dueDate": "2026-12-05",
+      "checkinDate": null,
+      "renewals": 1,
+      "checkoutBranchId": "CEN",
+      "fine": 8
+    },
+    {
+      "id": "LN-2026-9003",
+      "itemId": "ITM-0005",
+      "patronId": "PAT-2026-119",
+      "checkoutDate": "2026-11-28",
+      "dueDate": "2026-12-19",
+      "checkinDate": null,
+      "renewals": 0,
+      "checkoutBranchId": "SAL",
+      "fine": 0
+    },
+    {
+      "id": "LN-2026-8840",
+      "itemId": "ITM-0004",
+      "patronId": "PAT-2026-408",
+      "checkoutDate": "2026-10-01",
+      "dueDate": "2026-10-11",
+      "checkinDate": "2026-10-10",
+      "renewals": 0,
+      "checkoutBranchId": "HEM",
+      "fine": 0
+    }
+  ],
+  "holds": [
+    {
+      "id": "RES-801",
+      "bibId": "BIB-1001",
+      "title": "Arquitecturas de Plataformas LSP y Microservicios FOLIO",
+      "patronId": "PAT-2026-119",
+      "patronName": "Lucía Fernández Vega",
+      "group": "Estudiante Posgrado",
+      "priority": 2,
+      "pickupBranch": "CIE",
+      "status": "En espera",
+      "requestDate": "2026-12-02"
+    },
+    {
+      "id": "RES-802",
+      "bibId": "BIB-1003",
+      "title": "Inteligencia Artificial Generativa y Descubrimiento Documental",
+      "patronId": "PAT-2026-084",
+      "patronName": "Dr. Carlos Mendoza Ríos",
+      "group": "Docente Investigador",
+      "priority": 1,
+      "pickupBranch": "CEN",
+      "status": "En espera (Prioritaria)",
+      "requestDate": "2026-12-03"
+    },
+    {
+      "id": "RES-803",
+      "bibId": "BIB-1005",
+      "title": "Bioinformática Clínica y Ontologías Biomédicas",
+      "patronId": "PAT-2026-205",
+      "patronName": "Mateo Rojas Castillo",
+      "group": "Estudiante Grado",
+      "priority": 3,
+      "pickupBranch": "SAL",
+      "status": "En espera",
+      "requestDate": "2026-12-05"
+    }
+  ],
+  "policies": [
+    {
+      "id": "POL-01",
+      "group": "Docente Investigador",
+      "material": "Monografía",
+      "loanDays": 30,
+      "maxRenewals": 5,
+      "finePerDay": 0.25,
+      "graceDays": 3,
+      "maxLoans": 10
+    },
+    {
+      "id": "POL-02",
+      "group": "Docente Investigador",
+      "material": "Reserva 24h",
+      "loanDays": 2,
+      "maxRenewals": 1,
+      "finePerDay": 2,
+      "graceDays": 0,
+      "maxLoans": 2
+    },
+    {
+      "id": "POL-03",
+      "group": "Estudiante Posgrado",
+      "material": "Monografía",
+      "loanDays": 21,
+      "maxRenewals": 3,
+      "finePerDay": 0.5,
+      "graceDays": 2,
+      "maxLoans": 6
+    },
+    {
+      "id": "POL-04",
+      "group": "Estudiante Grado",
+      "material": "Monografía",
+      "loanDays": 14,
+      "maxRenewals": 2,
+      "finePerDay": 0.5,
+      "graceDays": 1,
+      "maxLoans": 5
+    },
+    {
+      "id": "POL-05",
+      "group": "Estudiante Grado",
+      "material": "Reserva 24h",
+      "loanDays": 1,
+      "maxRenewals": 0,
+      "finePerDay": 2,
+      "graceDays": 0,
+      "maxLoans": 2
+    },
+    {
+      "id": "POL-06",
+      "group": "Estudiante Grado",
+      "material": "Equipo RFID",
+      "loanDays": 7,
+      "maxRenewals": 1,
+      "finePerDay": 3,
+      "graceDays": 0,
+      "maxLoans": 1
+    },
+    {
+      "id": "POL-07",
+      "group": "Investigador Externo",
+      "material": "Monografía",
+      "loanDays": 10,
+      "maxRenewals": 1,
+      "finePerDay": 1,
+      "graceDays": 0,
+      "maxLoans": 3
+    }
+  ],
+  "authorities": [
+    {
+      "id": "AUT-001",
+      "heading": "Integrated library systems (Computer systems)",
+      "source": "LCSH",
+      "uri": "http://id.loc.gov/authorities/subjects/sh95003216",
+      "tag": "650",
+      "linkedBibs": 1
+    },
+    {
+      "id": "AUT-002",
+      "heading": "Linked data",
+      "source": "LCSH",
+      "uri": "http://id.loc.gov/authorities/subjects/sh2013002090",
+      "tag": "650",
+      "linkedBibs": 1
+    },
+    {
+      "id": "AUT-003",
+      "heading": "Breeding, Marshall",
+      "source": "LCNAF / VIAF",
+      "uri": "http://id.loc.gov/authorities/names/n92089140",
+      "tag": "100",
+      "linkedBibs": 1
+    },
+    {
+      "id": "AUT-004",
+      "heading": "Digital preservation",
+      "source": "LCSH",
+      "uri": "http://id.loc.gov/authorities/subjects/sh95004496",
+      "tag": "650",
+      "linkedBibs": 1
+    },
+    {
+      "id": "AUT-005",
+      "heading": "Bioinformatics",
+      "source": "MeSH",
+      "uri": "https://id.nlm.nih.gov/mesh/D044085",
+      "tag": "650",
+      "linkedBibs": 1
+    }
+  ],
+  "budgets": [
+    {
+      "code": "FND-STEM",
+      "name": "Monografías y E-books STEM",
+      "branch": "CIE",
+      "allocated": 125000,
+      "encumbered": 34200,
+      "expended": 68400
+    },
+    {
+      "code": "FND-ERES",
+      "name": "Licencias y Paquetes Electrónicos (CDI)",
+      "branch": "CEN",
+      "allocated": 210000,
+      "encumbered": 28000,
+      "expended": 162500
+    },
+    {
+      "code": "FND-SAL",
+      "name": "Bases Clínicas y Salud",
+      "branch": "SAL",
+      "allocated": 95000,
+      "encumbered": 15400,
+      "expended": 64200
+    },
+    {
+      "code": "FND-PRES",
+      "name": "Hemeroteca y Preservación OAIS",
+      "branch": "HEM",
+      "allocated": 55000,
+      "encumbered": 8100,
+      "expended": 31900
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "po": "PO-2026-441",
+      "vendor": "EBSCO / GOBI Library Solutions",
+      "title": "Lote Monografías Microservicios & IA (18 títulos)",
+      "fund": "FND-STEM",
+      "branch": "CIE",
+      "amount": 4280,
+      "currency": "EUR",
+      "ediStatus": "Enviado EDIFACT",
+      "invoiceStatus": "Pendiente",
+      "createdAt": "2026-12-02"
+    },
+    {
+      "po": "PO-2026-442",
+      "vendor": "Clarivate / ProQuest Ebook Central",
+      "title": "Colección Perpetua Ingeniería de Datos 2026",
+      "fund": "FND-ERES",
+      "branch": "CEN",
+      "amount": 18500,
+      "currency": "EUR",
+      "ediStatus": "Pendiente EDI",
+      "invoiceStatus": "Sin factura",
+      "createdAt": "2026-12-04"
+    },
+    {
+      "po": "PO-2026-443",
+      "vendor": "Springer Nature",
+      "title": "Paquete Revistas Medicina Traslacional",
+      "fund": "FND-SAL",
+      "branch": "SAL",
+      "amount": 24900,
+      "currency": "EUR",
+      "ediStatus": "Confirmado EDIFACT",
+      "invoiceStatus": "Facturado INV-908",
+      "createdAt": "2026-11-24"
+    },
+    {
+      "po": "PO-2026-444",
+      "vendor": "Baker & Taylor",
+      "title": "Adquisición Bibliografía Básica Grado",
+      "fund": "FND-PRES",
+      "branch": "HEM",
+      "amount": 3150,
+      "currency": "EUR",
+      "ediStatus": "Recibido Parcial",
+      "invoiceStatus": "En conciliación",
+      "createdAt": "2026-11-18"
+    }
+  ],
+  "lastEdiPayload": "UNA:+.? '\nUNB+UNOA:2+BIBLIOCORE_LSP+GOBI_EBSCO+261209:1045+000441'\nUNH+1+ORDERS:D:96A:UN:EAN008'\nBGM+220+PO-2026-441+9'\nDTM+137:20261209:102'\nNAD+BY+ES-CEN-01::9'\nNAD+SU+GOBI-EBSCO::9'\nLIN+1++9788491234567:EN'\nQTY+21:18'\nPRI+AAA:237.78'\nUNT+10+1'\nUNZ+1+000441'",
+  "rbacMatrix": {
+    "admin": {
+      "circulacion": true,
+      "marc": true,
+      "adquisiciones": true,
+      "rbac": true,
+      "ill": true,
+      "preservacion": true
+    },
+    "cataloger": {
+      "circulacion": false,
+      "marc": true,
+      "adquisiciones": false,
+      "rbac": false,
+      "ill": false,
+      "preservacion": true
+    },
+    "circ": {
+      "circulacion": true,
+      "marc": false,
+      "adquisiciones": false,
+      "rbac": false,
+      "ill": true,
+      "preservacion": false
+    },
+    "acq": {
+      "circulacion": false,
+      "marc": false,
+      "adquisiciones": true,
+      "rbac": false,
+      "ill": false,
+      "preservacion": false
+    }
+  },
+  "auditLogs": [
+    {
+      "id": "AUD-9001",
+      "at": "2026-12-09T10:42:11",
+      "actor": "Dra. Elena Navarro",
+      "action": "SAML2 login",
+      "detail": "Autenticación OpenAthens IdP · sesión consorcial",
+      "level": "info"
+    },
+    {
+      "id": "AUD-9000",
+      "at": "2026-12-09T10:35:04",
+      "actor": "Sistema",
+      "action": "GDPR sweep",
+      "detail": "Anonimización automática de 14 préstamos cerrados en CIE",
+      "level": "info"
+    },
+    {
+      "id": "AUD-8999",
+      "at": "2026-12-09T09:58:22",
+      "actor": "Prof. Isabel Vázquez",
+      "action": "RBAC",
+      "detail": "Rol 'Catalogador Senior' autorizado en módulo Preservación OAIS",
+      "level": "info"
+    },
+    {
+      "id": "AUD-8998",
+      "at": "2026-12-08T17:21:40",
+      "actor": "Marcos Ruiz",
+      "action": "Circulación",
+      "detail": "Devolución con sanción de 8,00 € registrada para PAT-2026-312",
+      "level": "warn"
+    },
+    {
+      "id": "AUD-8997",
+      "at": "2026-12-08T12:03:18",
+      "actor": "Laura Campos",
+      "action": "Adquisiciones",
+      "detail": "Orden PO-2026-443 confirmada por EDI (ORDRSP)",
+      "level": "info"
+    }
+  ],
+  "opacCatalog": [
+    {
+      "id": "BIB-1001",
+      "title": "Arquitecturas de Plataformas LSP y Microservicios FOLIO",
+      "author": "Tiewei Liu",
+      "year": 2024,
+      "format": "Libro impreso",
+      "access": "En estantería",
+      "language": "Español",
+      "branch": "CEN",
+      "openAccess": false,
+      "summary": "Análisis técnico de Okapi, módulos Stripes, Eureka y transición desde SIGB monolíticos a plataformas nativas en la nube.",
+      "subjects": [
+        "Sistemas integrados de bibliotecas",
+        "Microservicios",
+        "FOLIO"
+      ]
+    },
+    {
+      "id": "BIB-1002",
+      "title": "BIBFRAME 2.0 y Datos Enlazados en Catálogos Académicos",
+      "author": "Marshall Breeding",
+      "year": 2025,
+      "format": "Libro impreso",
+      "access": "En estantería",
+      "language": "Español",
+      "branch": "CIE",
+      "openAccess": false,
+      "summary": "Evaluación de los editores Marva y BFE desarrollados con la Library of Congress para migrar de MARC21 a grafos RDF.",
+      "subjects": [
+        "Datos enlazados",
+        "BIBFRAME",
+        "Catalogación"
+      ]
+    },
+    {
+      "id": "BIB-1003",
+      "title": "Inteligencia Artificial Generativa y Descubrimiento Documental",
+      "author": "Elena Navarro",
+      "year": 2025,
+      "format": "Libro impreso",
+      "access": "En estantería",
+      "language": "Español",
+      "branch": "CEN",
+      "openAccess": false,
+      "summary": "Diseño de asistentes RAG para catálogos académicos, evaluación de respuestas y citación verificable de fuentes.",
+      "subjects": [
+        "Inteligencia artificial",
+        "Descubrimiento",
+        "RAG",
+        "Bibliotecas"
+      ]
+    },
+    {
+      "id": "CDI-8801",
+      "title": "2025 Library Systems Report: Practical AI & Industry Consolidation",
+      "author": "Marshall Breeding",
+      "year": 2025,
+      "format": "Artículo CDI",
+      "access": "Acceso abierto",
+      "language": "Inglés",
+      "branch": "ALL",
+      "openAccess": true,
+      "summary": "Informe anual sobre Clarivate, EBSCO FOLIO, OCLC Wise, SirsiDynix en Constellation Software y la adopción de búsqueda RAG en descubrimiento.",
+      "subjects": [
+        "Library systems",
+        "Artificial intelligence",
+        "Industry report"
+      ]
+    },
+    {
+      "id": "OER-504",
+      "title": "Manual Abierto de Catalogación RDA y Metadatos Dublin Core",
+      "author": "Consorcio REBIUN / OER",
+      "year": 2025,
+      "format": "Recurso OA",
+      "access": "Acceso abierto",
+      "language": "Español",
+      "branch": "ALL",
+      "openAccess": true,
+      "summary": "Texto educativo abierto con licencia CC-BY para cursos de organización del conocimiento y esquemas METS/PREMIS.",
+      "subjects": [
+        "RDA",
+        "Dublin Core",
+        "Metadatos"
+      ]
+    },
+    {
+      "id": "EBK-310",
+      "title": "Gestión de Recursos Electrónicos y Estándar COUNTER R5",
+      "author": "Jonathan Field",
+      "year": 2024,
+      "format": "E-book",
+      "access": "Licencia multiusuario",
+      "language": "Inglés",
+      "branch": "SAL",
+      "openAccess": false,
+      "summary": "Guía práctica para consorcios sobre uso de analíticas Panorama, conocimiento base GoKB y auditoría SUSHI.",
+      "subjects": [
+        "COUNTER",
+        "Recursos electrónicos",
+        "SUSHI"
+      ]
+    },
+    {
+      "id": "BIB-1004",
+      "title": "Preservación Digital OAIS, METS y Repositorios Institucionales",
+      "author": "Tony Saadat",
+      "year": 2024,
+      "format": "Libro impreso",
+      "access": "En estantería",
+      "language": "Español",
+      "branch": "HEM",
+      "openAccess": false,
+      "summary": "Modelo de referencia OAIS aplicado a repositorios institucionales, empaquetado METS y auditoría de fixity.",
+      "subjects": [
+        "Preservación digital",
+        "OAIS",
+        "METS"
+      ]
+    }
+  ],
+  "readingList": [
+    "BIB-1001",
+    "CDI-8801"
+  ],
+  "illRequests": [
+    {
+      "id": "ILL-9041",
+      "direction": "Solicitante",
+      "title": "High-Scale Consortial Resource Sharing with OpenRS",
+      "partner": "MOBIUS Consortium (Missouri)",
+      "protocol": "ISO 18626",
+      "format": "Copia Digital",
+      "turnaround": "8.2 h",
+      "status": "Entregado Digital",
+      "requestedAt": "2026-12-08T09:12:00",
+      "iso18626Id": "ISO-18626-2026-9041"
+    },
+    {
+      "id": "ILL-9042",
+      "direction": "Prestamista",
+      "title": "Arquitecturas de Plataformas LSP y Microservicios FOLIO",
+      "partner": "Universidad Complutense Madrid",
+      "protocol": "NCIP v2.02",
+      "format": "Préstamo Físico",
+      "turnaround": "48 h",
+      "status": "Solicitado",
+      "requestedAt": "2026-12-08T11:40:00",
+      "iso18626Id": "ISO-18626-2026-9042"
+    },
+    {
+      "id": "ILL-9043",
+      "direction": "Solicitante",
+      "title": "Controlled Digital Lending in Academic Libraries",
+      "partner": "Boston Library Consortium (ReShare)",
+      "protocol": "RapidILL",
+      "format": "Copia Digital",
+      "turnaround": "10.4 h",
+      "status": "En Tránsito",
+      "requestedAt": "2026-12-07T15:22:00",
+      "iso18626Id": "ISO-18626-2026-9043"
+    },
+    {
+      "id": "ILL-9044",
+      "direction": "Prestamista",
+      "title": "Preservación Digital OAIS, METS y Repositorios",
+      "partner": "Red CSUC Cataluña",
+      "protocol": "ISO 18626",
+      "format": "Préstamo Físico",
+      "turnaround": "36 h",
+      "status": "Recibido",
+      "requestedAt": "2026-12-06T10:05:00",
+      "iso18626Id": "ISO-18626-2026-9044"
+    }
+  ],
+  "serials": [
+    {
+      "issn": "0002-9769",
+      "title": "American Libraries Magazine",
+      "vendor": "ALA Publishing",
+      "frequency": "Bimensual",
+      "branch": "HEM",
+      "pattern": "Vol. 57, No. {n}",
+      "issues": [
+        {
+          "label": "v57 n1",
+          "state": "Recibido",
+          "receivedAt": "2026-01-15"
+        },
+        {
+          "label": "v57 n2",
+          "state": "Recibido",
+          "receivedAt": "2026-03-15"
+        },
+        {
+          "label": "v57 n3",
+          "state": "Recibido",
+          "receivedAt": "2026-05-15"
+        },
+        {
+          "label": "v57 n4",
+          "state": "Retrasado"
+        },
+        {
+          "label": "v57 n5",
+          "state": "Esperado"
+        }
+      ]
+    },
+    {
+      "issn": "2474-3542",
+      "title": "International Journal of Librarianship",
+      "vendor": "CALA / Open Access",
+      "frequency": "Semestral",
+      "branch": "CEN",
+      "pattern": "Vol. 11, No. {n}",
+      "issues": [
+        {
+          "label": "v10 n1",
+          "state": "Recibido",
+          "receivedAt": "2026-01-30"
+        },
+        {
+          "label": "v10 n2",
+          "state": "Recibido",
+          "receivedAt": "2026-07-30"
+        },
+        {
+          "label": "v11 n1",
+          "state": "Recibido",
+          "receivedAt": "2026-02-28"
+        },
+        {
+          "label": "v11 n2",
+          "state": "Reclamado"
+        }
+      ]
+    },
+    {
+      "issn": "0730-9295",
+      "title": "Information Technology and Libraries",
+      "vendor": "EBSCO Serials",
+      "frequency": "Trimestral",
+      "branch": "CIE",
+      "pattern": "Vol. 45, No. {n}",
+      "issues": [
+        {
+          "label": "v45 n1",
+          "state": "Recibido",
+          "receivedAt": "2026-03-20"
+        },
+        {
+          "label": "v45 n2",
+          "state": "Recibido",
+          "receivedAt": "2026-06-20"
+        },
+        {
+          "label": "v45 n3",
+          "state": "Retrasado"
+        },
+        {
+          "label": "v45 n4",
+          "state": "Esperado"
+        }
+      ]
+    }
+  ],
+  "courseReserves": [
+    {
+      "code": "INF-302",
+      "course": "Sistemas de Información y Bases Bibliográficas",
+      "instructor": "Dr. Carlos Mendoza",
+      "students": 145,
+      "lti": "Moodle LTI 1.3",
+      "materialTitle": "Arquitecturas de Plataformas LSP y Microservicios FOLIO",
+      "accessMode": "E-book Ilimitado",
+      "unitCost": 92,
+      "status": "Activo"
+    },
+    {
+      "code": "DOC-210",
+      "course": "Catalogación Descriptiva RDA y BIBFRAME",
+      "instructor": "Prof. Isabel Vázquez",
+      "students": 88,
+      "lti": "Canvas LTI 1.3",
+      "materialTitle": "Manual Abierto de Catalogación RDA y Metadatos",
+      "accessMode": "OER Abierto",
+      "unitCost": 75,
+      "status": "Activo"
+    },
+    {
+      "code": "MED-405",
+      "course": "Bioinformática Clínica Aplicada",
+      "instructor": "Dra. Carmen Silva",
+      "students": 210,
+      "lti": "Blackboard LTI",
+      "materialTitle": "Bioinformática Clínica y Ontologías Biomédicas",
+      "accessMode": "Reserva 2h (6 ej.)",
+      "unitCost": 135,
+      "status": "Activo"
+    }
+  ],
+  "digitalObjects": [
+    {
+      "id": "OAIS-AIP-001",
+      "title": "Plano Hidrográfico Histórico del Estrecho (1788) — Master TIFF",
+      "type": "Cartografía Histórica",
+      "branch": "HEM",
+      "oaisStage": "AIP",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixityOk": true,
+      "format": "TIFF / JPEG2000",
+      "size": "412 MB",
+      "dc": {
+        "title": "Plano Hidrográfico Histórico del Estrecho",
+        "creator": "Archivo Cartográfico Real",
+        "date": "1788",
+        "identifier": "ark:/67531/metapth1788",
+        "rights": "Dominio Público (CC0)",
+        "format": "image/tiff"
+      }
+    },
+    {
+      "id": "OAIS-AIP-002",
+      "title": "Tesis Doctoral: Modelos RAG en Descubrimiento Académico",
+      "type": "Tesis PDF/A-2b",
+      "branch": "CEN",
+      "oaisStage": "DIP",
+      "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+      "fixityOk": true,
+      "format": "PDF/A-2b",
+      "size": "28.4 MB",
+      "dc": {
+        "title": "Modelos RAG en Descubrimiento Académico",
+        "creator": "Fernández Vega, Lucía",
+        "date": "2026",
+        "identifier": "doi:10.5281/zenodo.2026119",
+        "rights": "CC-BY 4.0",
+        "format": "application/pdf"
+      }
+    }
+  ],
+  "duplicates": [
+    {
+      "id": "DUP-01",
+      "titleA": "Koha Library Automation Handbook (ed. 2024)",
+      "sourceA": "CEN (OCLC #884120)",
+      "titleB": "Koha Library Automation Handbook / ByWater",
+      "sourceB": "CIE (Import Z39.50)",
+      "similarity": 98.4,
+      "merged": false
+    },
+    {
+      "id": "DUP-02",
+      "titleA": "Gestión de Series Electrónicas COUNTER R5",
+      "sourceA": "SAL (MARC #4410)",
+      "titleB": "Gestión series electrónicas COUNTER Release 5",
+      "sourceB": "HEM (Batch Import)",
+      "similarity": 94.1,
+      "merged": false
+    }
+  ],
+  "sip2Log": [
+    {
+      "direction": "in",
+      "at": "2026-12-09T10:15:00",
+      "frame": "9300CNselfcheck01|COpass|CPCEN|",
+      "note": "Login autoservicio CEN"
+    },
+    {
+      "direction": "out",
+      "at": "2026-12-09T10:15:01",
+      "frame": "941",
+      "note": "Login autorizado — política consorcial OK"
+    },
+    {
+      "direction": "in",
+      "at": "2026-12-09T10:15:02",
+      "frame": "11YN20261209    10150020261223    101500AOCEN|AAPAT-2026-084|AB312090048129|",
+      "note": "Solicitud de estado de usuario"
+    },
+    {
+      "direction": "out",
+      "at": "2026-12-09T10:15:03",
+      "frame": "121NNY20261209    101500AOCEN|AAPAT-2026-084|AB312090048129|AJArquitecturas LSP|AFPréstamo registrado|",
+      "note": "Respuesta de estado"
+    }
+  ]
+}

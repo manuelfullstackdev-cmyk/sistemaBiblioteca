@@ -1,0 +1,73 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <span class="tag tag-teal">Consorcio Metropolitano</span>
+    <span class="tag tag-gray">5 sedes</span>
+  </div>
+</header>
+
+{{> module-kpis}}
+
+<div class="layer">
+  <div class="section-head"><div><h2 class="section-title">Jerarquía de Sedes del Consorcio Metropolitano</h2></div><span class="mono-label">CATÁLOGO UNIFICADO</span></div>
+  <div class="grid-3">
+    {{#each sedes}}
+    <div class="layer">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><span class="mono-label">{{code}}</span><h3 class="section-title">{{short}}</h3></div>
+        <span class="tag tag-gray">{{items}} ej.</span>
+      </div>
+      <p class="helper-text mt-1">{{name}}</p>
+      <div class="d-flex justify-content-between"><span>Usuarios</span><strong class="mono-num">{{patrons}}</strong></div>
+      <div class="d-flex justify-content-between"><span>Préstamos</span><strong class="mono-num">{{loans}}</strong></div>
+      <div class="d-flex justify-content-between"><span>Presupuesto</span><strong class="mono-num">{{budget | money}}</strong></div>
+      <div class="d-flex justify-content-between"><span>Ejecución</span><strong class="mono-num">{{pct}} %</strong></div>
+      <div class="mt-1">{{{barra}}}</div>
+    </div>
+    {{/each}}
+  </div>
+</div>
+
+<div class="grid-asymmetric">
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Simulador de Colecciones Flotantes</h2></div><span class="mono-label">FLOATING COLLECTIONS</span></div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Ejemplar</th><th>Título</th><th>Sede actual</th><th>Destino</th><th>Acción</th></tr></thead>
+        <tbody>
+          {{#each ejemplares}}
+          <tr>
+            <td class="mono-num">{{barcode}}</td>
+            <td>{{titulo}}</td>
+            <td>{{{sedeTag}}}</td>
+            <td>
+              <select class="form-select" data-target-for="{{barcode}}" aria-label="Sede destino para {{barcode}}">
+                {{#each destinos}}<option value="{{code}}">{{code}}</option>{{/each}}
+              </select>
+            </td>
+            <td><button type="button" class="btn btn-secondary btn-compact" data-action="float" data-barcode="{{barcode}}">Flotar</button></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+    <p class="helper-text mt-2 mb-0">Flotar mueve la sede propietaria y deja el ejemplar en tránsito hasta su recepción.</p>
+  </div>
+
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Deduplicación en Catálogo Unificado</h2></div><span class="mono-label">{{pendientes}} PENDIENTES</span></div>
+    <div class="d-flex flex-column gap-3">
+      {{#each duplicados}}
+      <div class="border-bottom pb-2">
+        <div class="d-flex justify-content-between"><strong>{{id}}</strong><span class="mono-num">{{similarity}} %</span></div>
+        <p class="helper-text mb-1">A: {{titleA}}<br><span class="mono-label">{{sourceA}}</span></p>
+        <p class="helper-text mb-1">B: {{titleB}}<br><span class="mono-label">{{sourceB}}</span></p>
+        {{#if merged}}<span class="tag tag-green">Fusionado</span>{{else}}<button type="button" class="btn btn-primary btn-compact" data-action="merge" data-dup="{{id}}">Fusionar registros</button>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</div>

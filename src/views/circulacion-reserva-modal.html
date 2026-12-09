@@ -1,0 +1,39 @@
+<div class="modal fade" id="hold-modal" tabindex="-1" aria-labelledby="hold-modal-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="hold-form" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="hold-modal-title">Nueva reserva multisede</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="field mb-3">
+            <label class="form-label" for="hold-bib">Título / Registro</label>
+            <select id="hold-bib" name="bibId" class="form-select" required>
+              {{#each registros}}<option value="{{id}}">{{id}} — {{titulo}}</option>{{/each}}
+            </select>
+            <div class="invalid-feedback">Seleccione un registro bibliográfico.</div>
+          </div>
+          <div class="field mb-3">
+            <label class="form-label" for="hold-patron">Usuario</label>
+            <select id="hold-patron" name="patronId" class="form-select" required>
+              {{#each usuarios}}<option value="{{id}}">{{id}} — {{nombre}}</option>{{/each}}
+            </select>
+            <div class="invalid-feedback">Seleccione un usuario.</div>
+          </div>
+          <div class="field">
+            <label class="form-label" for="hold-branch">Sede de recogida</label>
+            <select id="hold-branch" name="pickupBranch" class="form-select" required>
+              {{#each sucursales}}<option value="{{code}}">{{code}} — {{name}}</option>{{/each}}
+            </select>
+            <div class="invalid-feedback">Seleccione la sede de recogida.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><span data-icon="bookmark"></span><span>Crear reserva</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

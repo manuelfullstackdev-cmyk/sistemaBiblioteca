@@ -1,0 +1,94 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-secondary" data-action="download-mets"><span data-icon="download"></span><span>Descargar METS</span></button>
+  </div>
+</header>
+
+{{> module-kpis}}
+{{> module-tabs}}
+
+<div class="d-flex flex-column gap-3">
+  {{#if tabViewer}}
+  <div class="grid-sidebar-right">
+    <div class="layer">
+      <div class="section-head">
+        <div><h2 class="section-title">Visor de Objetos Digitales HD ({{objeto.format}})</h2></div>
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-secondary btn-compact" data-action="zoom-out" aria-label="Reducir"><span data-icon="zoom-out"></span></button>
+          <button type="button" class="btn btn-secondary btn-compact" data-action="zoom-in" aria-label="Ampliar"><span data-icon="zoom-in"></span></button>
+          <button type="button" class="btn btn-ghost btn-compact" data-action="zoom-reset">100 %</button>
+        </div>
+      </div>
+      <div class="viewer-stage">
+        <div id="viewer-inner" class="viewer-canvas-inner" style="transform:scale({{zoom}});">
+          <div style="background:#f4f4f4;color:#161616;width:340px;padding:24px;box-shadow:var(--shadow-2);">
+            <span class="mono-label">{{objeto.dc.identifier}}</span>
+            <h2 class="section-title mt-1">{{objeto.dc.title}}</h2>
+            <div style="height:150px;background:linear-gradient(135deg,#d0e2ff,#8d8d8d);margin:16px 0;display:grid;place-items:center;color:#161616;">Vista simulada · {{objeto.type}}</div>
+            <p class="helper-text">{{objeto.dc.creator}} · {{objeto.dc.date}} · {{objeto.dc.rights}}</p>
+            <div class="skeleton" style="height:8px;width:90%"></div>
+            <div class="skeleton mt-1" style="height:8px;width:75%"></div>
+            <div class="skeleton mt-1" style="height:8px;width:82%"></div>
+          </div>
+        </div>
+      </div>
+      <p class="helper-text mt-2 mb-0">Zoom {{zoomPct}} % · {{objeto.size}} · SHA-256 {{objeto.sha256}}</p>
+    </div>
+
+    <aside class="d-flex flex-column gap-3">
+      <div class="layer">
+        <div class="section-head"><div><h2 class="section-title">Objetos del repositorio</h2></div></div>
+        <div class="d-flex flex-column gap-2">
+          {{#each objetos}}
+          <button type="button" class="btn {{#if seleccionado}}btn-primary{{else}}btn-secondary{{/if}} btn-compact text-start" data-action="select-object" data-object="{{id}}">
+            <span>{{title}}</span>
+          </button>
+          {{/each}}
+        </div>
+      </div>
+      <div class="layer">
+        <div class="section-head"><div><h2 class="section-title">Preservación</h2></div></div>
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex justify-content-between"><span>Etapa OAIS</span><strong>{{objeto.oaisStage}}</strong></div>
+          <div class="d-flex justify-content-between"><span>Fixity</span>{{{fixityTag}}}</div>
+          <button type="button" class="btn btn-secondary btn-compact" data-action="verify">Verificar fixity</button>
+          <button type="button" class="btn btn-ghost btn-compact" data-action="promote">Promover etapa OAIS</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  {{/if}}
+
+  {{#if tabMetadata}}
+  <div class="grid-asymmetric">
+    <div class="layer">
+      <div class="section-head">
+        <div><h2 class="section-title">Metadatos Dublin Core, METS y Empaquetado OAIS</h2></div>
+        <button type="button" class="btn btn-secondary btn-compact" data-action="download-mets"><span data-icon="download"></span><span>METS</span></button>
+      </div>
+      <div class="table-wrap">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Elemento Dublin Core</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-num">dc:title</td><td>{{objeto.dc.title}}</td></tr>
+            <tr><td class="mono-num">dc:creator</td><td>{{objeto.dc.creator}}</td></tr>
+            <tr><td class="mono-num">dc:date</td><td>{{objeto.dc.date}}</td></tr>
+            <tr><td class="mono-num">dc:identifier</td><td>{{objeto.dc.identifier}}</td></tr>
+            <tr><td class="mono-num">dc:rights</td><td>{{objeto.dc.rights}}</td></tr>
+            <tr><td class="mono-num">dc:format</td><td>{{objeto.dc.format}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-ghost btn-compact mt-3" data-action="download-dc">Descargar Dublin Core XML</button>
+    </div>
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">METS 1.12</h2></div></div>
+      <pre class="code-panel" tabindex="0">{{mets}}</pre>
+    </div>
+  </div>
+  {{/if}}
+</div>

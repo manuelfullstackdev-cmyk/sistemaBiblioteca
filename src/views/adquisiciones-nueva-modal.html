@@ -1,0 +1,51 @@
+<div class="modal fade" id="po-modal" tabindex="-1" aria-labelledby="po-modal-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="po-form" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="po-modal-title">Nueva orden de compra</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="po-vendor">Proveedor</label>
+              <input id="po-vendor" name="vendor" class="form-control" required minlength="3" placeholder="EBSCO / GOBI">
+              <div class="invalid-feedback">Indique el proveedor.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="po-fund">Fondo</label>
+              <select id="po-fund" name="fund" class="form-select" required>
+                {{#each fondos}}<option value="{{code}}">{{code}} — {{name}}</option>{{/each}}
+              </select>
+              <div class="invalid-feedback">Seleccione un fondo.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="po-title">Título / descripción del lote</label>
+              <input id="po-title" name="title" class="form-control" required minlength="5" placeholder="Lote de monografías 2027">
+              <div class="invalid-feedback">Describa el objeto de la orden.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="po-amount">Importe (EUR)</label>
+              <input id="po-amount" name="amount" class="form-control" type="number" min="1" step="0.01" required>
+              <div class="invalid-feedback">Importe mayor que cero.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="po-branch">Sede destinataria</label>
+              <select id="po-branch" name="branch" class="form-select" required>
+                <option value="CEN">CEN — Central Norte</option>
+                <option value="CIE">CIE — Ciencias e Ingeniería</option>
+                <option value="SAL">SAL — Ciencias de la Salud</option>
+                <option value="HEM">HEM — Hemeroteca</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><span data-icon="shopping-cart"></span><span>Crear orden</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

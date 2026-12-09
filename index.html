@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bibliocore LSP: consola funcional para gestión bibliotecaria ILS/LSP con MARC21, BIBFRAME 2.0, SIP2, NCIP, OAI-PMH y circulación multisede.">
+  <meta name="theme-color" content="#161616">
+  <meta name="color-scheme" content="light">
+  <title>Bibliocore LSP — Sistema Integral de Gestión Bibliotecaria (ILS / LSP)</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="dist/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-canvas">Saltar al contenido principal</a>
+
+  <header class="app-header">
+    <div class="header-row-top">
+      <div class="brand-cluster">
+        <div class="brand-mark">
+          <span data-icon="library" data-icon-size="24"></span>
+          <span>BIBLIOCORE LSP</span>
+          <span class="brand-badge">FOLIO · ALMA · KOHA ARCH</span>
+        </div>
+        <span class="helper-text" style="color: var(--on-dark-muted);">Plataforma de Servicios Bibliotecarios Multisede</span>
+      </div>
+
+      <div class="protocol-strip" id="protocol-strip" aria-label="Estado de protocolos en tiempo real"></div>
+    </div>
+
+    <div class="header-row-controls">
+      <div class="header-field">
+        <label for="branch-selector">Sede / Sucursal Activa</label>
+        <select id="branch-selector" class="header-select">
+          <option value="ALL">Consorcio Metropolitano (5 Sedes)</option>
+          <option value="CEN">Biblioteca Central Campus Norte (CEN)</option>
+          <option value="CIE">Facultad de Ciencias e Ingeniería (CIE)</option>
+          <option value="SAL">Ciencias de la Salud (SAL)</option>
+          <option value="HEM">Hemeroteca y Archivo Histórico (HEM)</option>
+        </select>
+      </div>
+
+      <div class="header-field">
+        <label for="global-scanner-input">Escáner Rápido Código de Barras / Tag RFID</label>
+        <div class="scanner-group">
+          <input id="global-scanner-input" class="header-input mono-num" type="text" value="312090048129"
+                 autocomplete="off" spellcheck="false" aria-describedby="scanner-help"
+                 placeholder="Escanee o escriba un código">
+          <button type="button" class="btn btn-primary btn-compact" data-action="quick-scan">
+            <span data-icon="scan-barcode"></span><span>Escanear</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-compact" data-action="demo-barcode"
+                  title="Cargar siguiente código de ejemplo"><span>Demo RFID</span></button>
+        </div>
+        <span id="scanner-help" class="visually-hidden">Pulse Enter para buscar el código en el inventario consorcial.</span>
+      </div>
+
+      <div class="sso-cluster" aria-label="Perfil SSO">
+        <div class="sso-avatar" id="sso-avatar">EN</div>
+        <div class="sso-meta">
+          <span class="sso-name" id="sso-user-name">Dra. Elena Navarro</span>
+          <span class="sso-role" id="sso-user-role">SAML 2.0 · Admin Consorcial</span>
+        </div>
+        <label for="sso-role-switch" class="visually-hidden">Cambiar perfil SSO</label>
+        <select id="sso-role-switch" class="header-select" style="width:auto;height:30px;font-size:0.75rem;padding-right:24px;"></select>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-bar">
+    <div class="field">
+      <label for="mobile-module-select">Módulo del Sistema (1–12)</label>
+      <select id="mobile-module-select" class="select form-select"></select>
+    </div>
+  </div>
+
+  <div class="shell-grid">
+    <aside class="side-nav" aria-label="Módulos principales del sistema">
+      <div id="nav-root"></div>
+
+      <div class="nav-footer">
+        <span class="mono-label">Estado de Sesión</span>
+        <p class="helper-text" id="persist-status" aria-live="polite">Persistencia activa en el navegador.</p>
+        <div class="d-flex gap-1 flex-wrap">
+          <button type="button" class="btn btn-secondary btn-compact" data-action="export-state">Exportar JSON</button>
+          <button type="button" class="btn btn-ghost btn-compact" data-action="reset-state" id="btn-reset-state">Restaurar demo</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-canvas" id="main-canvas" tabindex="-1">
+      <div id="global-notify" class="notify-strip" role="status" aria-live="polite">
+        <div class="notify-content">
+          <span data-icon="info"></span>
+          <span id="global-notify-text">Sistema Bibliocore LSP inicializado. Seleccione un módulo o escanee un ejemplar RFID para operar.</span>
+        </div>
+        <span class="mono-label" id="global-branch-tag">CONSORCIO · 5 SEDES</span>
+      </div>
+
+      <div id="module-root" aria-live="off">
+        <div class="layer">
+          <span class="mono-label">Cargando consola</span>
+          <div class="skeleton mt-2" style="height:24px;width:40%"></div>
+          <div class="skeleton mt-3"></div>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        <p class="helper-text">Consola funcional ILS/LSP grounded en arquitectura de microservicios FOLIO (Okapi/Eureka), flujos Alma/Primo/Rapido, Koha/Aspen y métricas de los Library Systems Reports de Marshall Breeding (2022–2025).</p>
+        <span class="mono-label">ESTÁNDARES: MARC21 · BIBFRAME 2.0 · SIP2 · Z39.50/SRU · NCIP · ISO 18626 · OAI-PMH · OAIS</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal fade" id="app-modal" tabindex="-1" aria-labelledby="app-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="app-modal-title">Formulario</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="app-modal-body"></div>
+        <div class="modal-footer" id="app-modal-footer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dist/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="dist/app.js" defer></script>
+</body>
+</html>

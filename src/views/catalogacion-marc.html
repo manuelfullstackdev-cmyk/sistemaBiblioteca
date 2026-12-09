@@ -1,0 +1,94 @@
+<div class="layer">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">Editor MARC21 — {{registroTitulo}}</h2>
+      <p class="helper-text">Cabecera, directorio y campos variables. Los cambios se guardan campo a campo.</p>
+    </div>
+    <button type="button" class="btn btn-primary btn-compact" data-action="save-marc">
+      <span data-icon="save"></span><span>Guardar y validar</span>
+    </button>
+  </div>
+  <div class="table-wrap" style="max-height:520px;overflow:auto;">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr>
+          <th scope="col" style="width:70px;">Tag</th>
+          <th scope="col" style="width:58px;">Ind. 1</th>
+          <th scope="col" style="width:58px;">Ind. 2</th>
+          <th scope="col">Subcampos</th>
+          <th scope="col" style="width:60px;">Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each campos}}
+        <tr data-index="{{index}}">
+          <td><input class="form-control mono-num" data-field="tag" value="{{tag}}" maxlength="3" pattern="[0-9]{3}" required aria-label="Etiqueta MARC {{index}}" style="width:64px"></td>
+          <td><input class="form-control mono-num" data-field="ind1" value="{{ind1}}" maxlength="1" aria-label="Indicador 1 del campo {{tag}}" style="width:44px"></td>
+          <td><input class="form-control mono-num" data-field="ind2" value="{{ind2}}" maxlength="1" aria-label="Indicador 2 del campo {{tag}}" style="width:44px"></td>
+          <td><input class="form-control mono-num" data-field="subfields" value="{{subcampos}}" aria-label="Subcampos del campo {{tag}}"></td>
+          <td>
+            {{#if protegido}}
+            <span class="tag tag-gray" title="El campo 245 no se elimina">LDR</span>
+            {{else}}
+            <button type="button" class="btn btn-ghost btn-compact" data-action="remove-field" data-index="{{index}}" aria-label="Eliminar campo {{tag}}">
+              <span data-icon="trash-2"></span>
+            </button>
+            {{/if}}
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  <form id="marc-add-form" class="form-row mt-3" novalidate>
+    <div class="field">
+      <label for="marc-new-tag">Nuevo campo (tag)</label>
+      <input id="marc-new-tag" name="tag" class="form-control mono-num" maxlength="3" pattern="[0-9]{3}" required placeholder="650">
+      <div class="invalid-feedback">Use tres dígitos (000–999).</div>
+    </div>
+    <div class="field">
+      <label for="marc-new-subfields">Subcampos MARC</label>
+      <input id="marc-new-subfields" name="subfields" class="form-control mono-num" required placeholder="$a Materia $0 http://id.loc.gov/…">
+      <div class="invalid-feedback">Añada al menos un subcampo.</div>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button type="submit" class="btn btn-secondary">
+        <span data-icon="plus"></span><span>Añadir campo</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="grid-sidebar-right">
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Validación del registro</h2></div>
+      <span class="mono-label">{{incidencias}} INCIDENCIA(S)</span>
+    </div>
+    {{#if sinIncidencias}}
+    <div class="state-block">
+      <strong>Registro consistente</strong>
+      <p class="helper-text mb-0">Leader de 24 posiciones, 245 presente e ISBN válido.</p>
+    </div>
+    {{else}}
+    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+      {{#each problemas}}
+      <li class="d-flex gap-2 align-items-start">
+        {{{severidadTag}}}
+        <div><strong class="mono-num">{{tag}}</strong><br><span class="helper-text">{{mensaje}}</span></div>
+      </li>
+      {{/each}}
+    </ul>
+    {{/if}}
+  </div>
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Resumen de referencia</h2></div></div>
+    <div class="d-flex flex-column gap-2">
+      <div><span class="mono-label">Título 245 $a</span><span>{{resumenTitulo}}</span></div>
+      <div><span class="mono-label">Autor 100 $a</span><span>{{resumenAutor}}</span></div>
+      <div><span class="mono-label">ISBN 020 $a</span><span class="mono-num">{{resumenIsbn}}</span></div>
+      <div><span class="mono-label">Año 264 $c</span><span class="mono-num">{{resumenAnio}}</span></div>
+    </div>
+  </div>
+</div>

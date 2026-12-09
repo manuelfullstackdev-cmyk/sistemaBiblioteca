@@ -1,0 +1,157 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-secondary" data-tab="rag"><span data-icon="sparkles"></span><span>Preguntar a la IA</span></button>
+  </div>
+</header>
+
+{{> module-kpis}}
+
+<form id="opac-search-form" class="layer" role="search" novalidate>
+  <div class="form-row">
+    <div class="field" style="grid-column:span 2;">
+      <label for="opac-query">Búsqueda en el catálogo y recursos electrónicos</label>
+      <input id="opac-query" name="query" class="form-control" type="search" value="{{query}}" placeholder="Título, autor, materia o resumen…" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="opac-facet-format">Formato</label>
+      <select id="opac-facet-format" name="format" class="form-select">
+        <option value="">Todos los formatos</option>
+        {{#each formatos}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{value}} ({{count}})</option>{{/each}}
+      </select>
+    </div>
+    <div class="field">
+      <label for="opac-facet-oa">Acceso</label>
+      <select id="opac-facet-oa" name="access" class="form-select">
+        <option value="">Todo el acceso</option>
+        <option value="oa"{{#if oaSelected}} selected{{/if}}>Solo acceso abierto</option>
+        <option value="licensed"{{#if licensedSelected}} selected{{/if}}>Solo licenciado</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button type="submit" class="btn btn-primary"><span data-icon="search"></span><span>Buscar</span></button>
+    </div>
+  </div>
+</form>
+
+{{> module-tabs}}
+
+<div class="d-flex flex-column gap-3">
+  {{#if tabSearch}}
+  <div class="grid-sidebar-right">
+    <div class="d-flex flex-column gap-3">
+      {{#if sinResultados}}
+      <div class="state-block"><strong>Sin resultados</strong><p class="helper-text mb-0">Ajuste la consulta o quite las facetas de formato/acceso.</p></div>
+      {{/if}}
+      {{#each resultados}}
+      <article class="opac-card">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <h2 class="section-title">{{titulo}}</h2>
+            <p class="helper-text mb-1">{{autor}} · {{year}} · {{idioma}}</p>
+          </div>
+          <div class="d-flex gap-1 flex-wrap">{{{formatoTag}}}{{{accesoTag}}}</div>
+        </div>
+        <p class="mb-1">{{resumen}}</p>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <span class="mono-label">{{id}} · {{sede}}</span>
+          {{#each materias}}<span class="tag tag-gray">{{this}}</span>{{/each}}
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button type="button" class="btn btn-secondary btn-compact" data-action="place-hold" data-doc="{{id}}">Reservar</button>
+          <button type="button" class="btn btn-ghost btn-compact" data-action="toggle-list" data-doc="{{id}}">{{{listaLabel}}}</button>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+    <aside class="d-flex flex-column gap-3">
+      <div class="layer">
+        <div class="section-head"><div><h2 class="section-title">Facetas</h2></div></div>
+        <div class="facet-group">
+          <span class="mono-label">Formato</span>
+          {{#each facetasFormato}}
+          <div class="facet-option"><span>{{value}}</span><span class="mono-num">{{count}}</span></div>
+          {{/each}}
+        </div>
+        <div class="facet-group">
+          <span class="mono-label">Acceso</span>
+          <div class="facet-option"><span>Acceso abierto</span><span class="mono-num">{{accesoAbierto}}</span></div>
+          <div class="facet-option"><span>Licenciado</span><span class="mono-num">{{accesoLicenciado}}</span></div>
+        </div>
+        <div class="facet-group">
+          <span class="mono-label">Mi lista de lectura</span>
+          <div class="facet-option"><span>Documentos guardados</span><span class="mono-num">{{totalLista}}</span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="section-head"><div><h2 class="section-title">Sugerencia RAG</h2></div></div>
+        <p class="helper-text">La respuesta se genera con recuperación sobre el corpus local y cita los documentos usados.</p>
+        <button type="button" class="btn btn-secondary btn-compact" data-tab="rag">Abrir asistente</button>
+      </div>
+    </aside>
+  </div>
+  {{/if}}
+
+  {{#if tabRag}}
+  <div class="grid-asymmetric">
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Asistente de descubrimiento (RAG)</h2></div><span class="tag">Corpus local</span></div>
+      <form id="rag-form" class="form-row mb-3" novalidate>
+        <div class="field" style="grid-column:span 3;">
+          <label for="rag-query">Pregunta de investigación</label>
+          <input id="rag-query" name="query" class="form-control" required minlength="3" value="{{ragQuery}}" placeholder="¿Qué evidencia hay sobre IA generativa y descubrimiento?">
+          <div class="invalid-feedback">Escriba una pregunta de al menos 3 caracteres.</div>
+        </div>
+        <div class="field"><label>&nbsp;</label><button type="submit" class="btn btn-primary"><span data-icon="sparkles"></span><span>Preguntar</span></button></div>
+      </form>
+      {{#if ragAnswer}}
+      <div class="inline-drawer">
+        <span class="mono-label">Respuesta fundamentada</span>
+        <p class="mb-0">{{ragAnswer}}</p>
+      </div>
+      <div class="mt-3">
+        <span class="mono-label">Fuentes citadas</span>
+        {{#each ragCitations}}
+        <div class="d-flex justify-content-between border-bottom py-2"><span>{{titulo}}</span><span class="mono-num">{{year}}</span></div>
+        {{/each}}
+      </div>
+      {{else}}
+      <div class="state-block"><strong>Sin respuesta todavía</strong><p class="helper-text mb-0">Formule una pregunta para recuperar y citar documentos.</p></div>
+      {{/if}}
+    </div>
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Cómo funciona</h2></div></div>
+      <ol class="helper-text">
+        <li>Normaliza la consulta y elimina acentos.</li>
+        <li>Puntúa título, autor, materias y resumen.</li>
+        <li>Selecciona las tres mejores fuentes.</li>
+        <li>Redacta una respuesta con citas verificables.</li>
+      </ol>
+      <p class="helper-text mb-0">Sin proveedor de IA externo: el resultado es determinista y auditable.</p>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabList}}
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Mi Lista de Lectura ({{totalLista}})</h2></div></div>
+    {{#if sinLista}}
+    <div class="state-block"><strong>Lista vacía</strong><p class="helper-text mb-0">Añada documentos desde los resultados de búsqueda.</p></div>
+    {{/if}}
+    <div class="d-flex flex-column gap-2">
+      {{#each lista}}
+      <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+        <div><strong>{{titulo}}</strong><br><span class="helper-text">{{autor}} · {{year}}</span></div>
+        <button type="button" class="btn btn-ghost btn-compact" data-action="toggle-list" data-doc="{{id}}">Quitar</button>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+</div>
+
+{{> opac-reserva-modal}}

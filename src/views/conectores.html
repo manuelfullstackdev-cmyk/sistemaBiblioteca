@@ -1,0 +1,122 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <span class="tag tag-green">SIP2 · 6001</span>
+    <span class="tag tag-teal">Z39.50 · 210</span>
+    <span class="tag tag-purple">OAI-PMH 2.0</span>
+  </div>
+</header>
+
+{{> module-kpis}}
+{{> module-tabs}}
+
+<div class="d-flex flex-column gap-3">
+  {{#if tabSip2}}
+  <div class="grid-asymmetric">
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Emulador de Terminal SIP2 (3M / EnvisionWare / Bibliotheca)</h2></div><span class="mono-label">CHECKSUM MOD 65536</span></div>
+      <form id="sip2-form" class="row g-3" novalidate>
+        <div class="col-md-4">
+          <label class="form-label" for="sip2-cmd">Comando</label>
+          <select id="sip2-cmd" class="form-select" name="command">
+            <option value="11">11 · Estado de usuario</option>
+            <option value="09">09 · Préstamo (checkout)</option>
+            <option value="17">17 · Información de ejemplar</option>
+            <option value="93">93 · Login autoservicio</option>
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label" for="sip2-patron">Carné del usuario (AA)</label>
+          <select id="sip2-patron" class="form-select" name="patron">
+            {{#each usuarios}}<option value="{{id}}">{{id}} — {{nombre}}</option>{{/each}}
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label" for="sip2-item">Código del ejemplar (AB)</label>
+          <select id="sip2-item" class="form-select" name="item">
+            {{#each ejemplares}}<option value="{{barcode}}">{{barcode}} — {{titulo}}</option>{{/each}}
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="sip2-frame">Trama enviada (editable)</label>
+          <textarea id="sip2-frame" name="frame" class="form-control mono-num" rows="3" required>{{sipFrame}}</textarea>
+          <div class="invalid-feedback">Introduzca una trama SIP2.</div>
+        </div>
+        <div class="col-12"><button type="submit" class="btn btn-primary"><span data-icon="terminal"></span><span>Enviar trama</span></button></div>
+      </form>
+      <div class="mt-3">
+        <span class="mono-label">Respuesta del servidor</span>
+        <pre class="code-panel" tabindex="0">{{sipResponse}}</pre>
+        <p class="helper-text mt-2 mb-0">{{sipDescription}}</p>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Consola de Tramas SIP2 en Vivo</h2></div><span class="mono-label">{{totalLog}} TRAMAS</span></div>
+      <div class="table-wrap" style="max-height:520px;overflow:auto;">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Hora</th><th>Dir.</th><th>Trama</th><th>Nota</th></tr></thead>
+          <tbody>
+            {{#each log}}
+            <tr><td class="mono-num">{{hora}}</td><td>{{{direccionTag}}}</td><td class="mono-num" style="word-break:break-all;">{{frame}}</td><td>{{note}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabZ3950}}
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Cliente Z39.50 / SRU de Catalogación por Copia</h2></div></div>
+    <form id="z-form" class="form-row" novalidate>
+      <div class="field">
+        <label for="z39-target">Catálogo remoto</label>
+        <select id="z39-target" name="target" class="form-select">
+          <option>Library of Congress</option>
+          <option>OCLC WorldCat</option>
+          <option>Europeana</option>
+          <option>Red REBIUN</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column:span 2;">
+        <label for="z39-query">Consulta CQL</label>
+        <input id="z39-query" name="query" class="form-control" required minlength="2" placeholder="bib.title all “library systems”">
+        <div class="invalid-feedback">Escriba una consulta de al menos 2 caracteres.</div>
+      </div>
+      <div class="field"><label>&nbsp;</label><button type="submit" class="btn btn-primary"><span data-icon="search"></span><span>Buscar</span></button></div>
+    </form>
+    <div class="table-wrap mt-3">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Origen</th><th>Título</th><th>Autor</th><th>Año</th><th>ISBN</th><th>Acción</th></tr></thead>
+        <tbody>
+          {{#each remotos}}
+          <tr><td>{{source}}</td><td><strong>{{title}}</strong></td><td>{{author}}</td><td class="mono-num">{{year}}</td><td class="mono-num">{{isbn}}</td><td><button type="button" class="btn btn-secondary btn-compact" data-action="import" data-id="{{id}}">Importar</button></td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabOai}}
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Endpoint OAI-PMH 2.0 (Recolectores Europeana / OpenAIRE / RECOLECTA)</h2></div></div>
+    <form id="oai-form" class="form-row">
+      <div class="field">
+        <label for="oai-verb">Verbo</label>
+        <select id="oai-verb" name="verb" class="form-select">
+          <option>Identify</option>
+          <option>ListMetadataFormats</option>
+          <option>ListRecords</option>
+        </select>
+      </div>
+      <div class="field"><label>&nbsp;</label><button type="submit" class="btn btn-primary"><span data-icon="globe"></span><span>Consultar</span></button></div>
+    </form>
+    <pre class="code-panel mt-3" tabindex="0">{{oaiXml}}</pre>
+  </div>
+  {{/if}}
+</div>

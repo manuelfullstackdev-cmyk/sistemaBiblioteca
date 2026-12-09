@@ -1,0 +1,93 @@
+<div class="layer">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">Modelo Entidad-Relación (FOLIO Inventory / Marva)</h2>
+      <p class="helper-text">Los registros MARC21 se descomponen en Work → Instance → Item; la circulación referencia ejemplares y usuarios.</p>
+    </div>
+    <span class="mono-label">{{registros}} REGISTROS · {{ejemplares}} EJEMPLARES</span>
+  </div>
+  <div class="grid-3">
+    <div class="layer">
+      <span class="mono-label">bibliographic_records</span>
+      <h3 class="section-title mt-1">Registro bibliográfico</h3>
+      <ul class="helper-text mb-0 mt-2">
+        <li><span class="mono-num">id</span> UUID · PK</li>
+        <li><span class="mono-num">title / author</span></li>
+        <li><span class="mono-num">isbn / issn</span></li>
+        <li><span class="mono-num">marc_xml</span> JSONB</li>
+        <li><span class="mono-num">bibframe_json</span> JSONB</li>
+      </ul>
+    </div>
+    <div class="layer">
+      <span class="mono-label">items</span>
+      <h3 class="section-title mt-1">Ejemplar / inventario</h3>
+      <ul class="helper-text mb-0 mt-2">
+        <li><span class="mono-num">barcode</span> único e indexado</li>
+        <li><span class="mono-num">bib_id</span> FK → registros</li>
+        <li><span class="mono-num">call_number</span></li>
+        <li><span class="mono-num">status</span> ENUM</li>
+        <li><span class="mono-num">holding_branch_id</span> FK</li>
+      </ul>
+    </div>
+    <div class="layer">
+      <span class="mono-label">patrons</span>
+      <h3 class="section-title mt-1">Usuario / lector</h3>
+      <ul class="helper-text mb-0 mt-2">
+        <li><span class="mono-num">patron_barcode</span></li>
+        <li><span class="mono-num">patron_group_id</span> FK</li>
+        <li><span class="mono-num">sso_id</span> SAML / OIDC</li>
+        <li><span class="mono-num">status</span> ENUM</li>
+        <li><span class="mono-num">expiration_date</span></li>
+      </ul>
+    </div>
+    <div class="layer">
+      <span class="mono-label">loans</span>
+      <h3 class="section-title mt-1">Préstamo</h3>
+      <ul class="helper-text mb-0 mt-2">
+        <li><span class="mono-num">item_id</span> FK</li>
+        <li><span class="mono-num">patron_id</span> FK</li>
+        <li><span class="mono-num">checkout_date</span></li>
+        <li><span class="mono-num">due_date / checkin_date</span></li>
+        <li><span class="mono-num">renewals_count</span></li>
+      </ul>
+    </div>
+    <div class="layer">
+      <span class="mono-label">holds</span>
+      <h3 class="section-title mt-1">Reserva</h3>
+      <ul class="helper-text mb-0 mt-2">
+        <li><span class="mono-num">bib_id / item_id</span> FK</li>
+        <li><span class="mono-num">priority_order</span></li>
+        <li><span class="mono-num">pickup_branch_id</span></li>
+        <li><span class="mono-num">status</span> ENUM</li>
+        <li><span class="mono-num">request_date</span></li>
+      </ul>
+    </div>
+    <div class="layer">
+      <span class="mono-label">branches / policies</span>
+      <h3 class="section-title mt-1">Sede y política</h3>
+      <ul class="helper-text mb-0 mt-2">
+        <li><span class="mono-num">branch.code</span> CEN / CIE / SAL / HEM</li>
+        <li><span class="mono-num">policy.group × material</span></li>
+        <li><span class="mono-num">loan_days / max_renewals</span></li>
+        <li><span class="mono-num">fine_per_day / grace_days</span></li>
+        <li><span class="mono-num">max_loans</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="section-head"><div><h2 class="section-title">Cardinalidades del dominio</h2></div></div>
+  <div class="table-wrap">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Relación</th><th>Cardinalidad</th><th>Regla de integridad</th></tr></thead>
+      <tbody>
+        <tr><td>Work → Instance</td><td class="mono-num">1 : N</td><td>Una obra puede tener varias ediciones o formatos.</td></tr>
+        <tr><td>Instance → Item</td><td class="mono-num">1 : N</td><td>Cada ejemplar físico o digital referencia una instancia.</td></tr>
+        <tr><td>Patron → Loan</td><td class="mono-num">1 : N</td><td>Un préstamo activo por ejemplar; el límite lo fija la política.</td></tr>
+        <tr><td>Item → Loan</td><td class="mono-num">1 : N</td><td>Histórico de circulación con devolución obligatoria.</td></tr>
+        <tr><td>Bib → Hold</td><td class="mono-num">1 : N</td><td>Prioridad única por cola y sede de recogida.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

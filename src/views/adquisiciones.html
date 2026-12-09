@@ -1,0 +1,109 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-primary" data-action="new-po">
+      <span data-icon="plus"></span><span>Nueva orden de compra</span>
+    </button>
+  </div>
+</header>
+
+{{> module-kpis}}
+{{> module-tabs}}
+
+<div class="d-flex flex-column gap-3">
+  {{#if tabOrders}}
+  <div class="layer">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Órdenes de Compra (PO) y Flujo EDIFACT</h2>
+        <p class="helper-text">Seguimiento de ORDERS, ORDRSP, INVOIC y DESADV con proveedores del consorcio.</p>
+      </div>
+      <div class="field" style="min-width:220px;">
+        <label for="po-status-filter">Filtrar por estado EDI</label>
+        <select id="po-status-filter" class="form-select" data-role="edi-filter">
+          <option value="ALL">Todos los estados</option>
+          <option value="Pendiente EDI">Pendiente EDI</option>
+          <option value="Enviado EDIFACT">Enviado EDIFACT</option>
+          <option value="Confirmado EDIFACT">Confirmado EDIFACT</option>
+          <option value="Recibido Parcial">Recibido Parcial</option>
+          <option value="Recibido Completo">Recibido Completo</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle" id="po-table">
+        <thead>
+          <tr><th>Orden</th><th>Proveedor / Título</th><th>Fondo / Sede</th><th class="num-col">Importe</th><th>Estado EDI</th><th>Factura</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          {{#each ordenes}}
+          <tr data-edi="{{ediStatus}}">
+            <td class="mono-num">{{po}}</td>
+            <td><strong>{{vendor}}</strong><br><span class="helper-text">{{title}}</span></td>
+            <td><span class="tag tag-gray">{{fund}}</span> {{branch}}</td>
+            <td class="num-col">{{amount | money}}</td>
+            <td>{{{ediTag}}}</td>
+            <td>{{{invoiceTag}}}</td>
+            <td class="d-flex gap-1 flex-wrap">
+              {{#if puedeEnviar}}<button type="button" class="btn btn-secondary btn-compact" data-action="send-edi" data-po="{{po}}">Enviar EDI</button>{{/if}}
+              {{#if puedeRecibir}}<button type="button" class="btn btn-primary btn-compact" data-action="receive-po" data-po="{{po}}">Recibir / facturar</button>{{/if}}
+              {{#if conciliada}}<span class="helper-text">Conciliada</span>{{/if}}
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabBudgets}}
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Ejecución presupuestaria por fondo</h2></div></div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Fondo</th><th>Sede</th><th class="num-col">Asignado</th><th class="num-col">Comprometido</th><th class="num-col">Ejecutado</th><th>Ejecución</th></tr></thead>
+        <tbody>
+          {{#each presupuestos}}
+          <tr>
+            <td><strong>{{name}}</strong><br><span class="mono-label">{{code}}</span></td>
+            <td>{{branch}}</td>
+            <td class="num-col">{{allocated | money}}</td>
+            <td class="num-col">{{encumbered | money}}</td>
+            <td class="num-col">{{expended | money}}</td>
+            <td style="min-width:180px;">{{{barra}}}<span class="helper-text">{{pct}} % ejecutado</span></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabEdi}}
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Último Mensaje EDIFACT (ORDERS / INVOIC)</h2></div>
+      <button type="button" class="btn btn-secondary btn-compact" data-action="download-edi"><span data-icon="download"></span><span>Descargar .edi</span></button>
+    </div>
+    <pre class="code-panel" tabindex="0">{{edi}}</pre>
+    <div class="mt-3">
+      {{#if ediValido}}<span class="tag tag-green">Estructura UN/EDIFACT válida</span>{{else}}<span class="tag tag-red">Estructura incompleta</span>{{/if}}
+      {{#each ediProblemas}}<p class="helper-text mb-1">{{this}}</p>{{/each}}
+    </div>
+    <div class="table-wrap mt-3">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Segmento</th><th>Valor</th></tr></thead>
+        <tbody>
+          {{#each ediSegmentos}}<tr><td class="mono-num">{{tag}}</td><td class="mono-num">{{value}}</td></tr>{{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+</div>
+
+{{{modalNuevaOrden}}}

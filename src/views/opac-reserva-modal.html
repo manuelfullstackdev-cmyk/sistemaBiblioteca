@@ -1,0 +1,27 @@
+<div class="modal fade" id="opac-hold-modal" tabindex="-1" aria-labelledby="opac-hold-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="opac-hold-form" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="opac-hold-title">Reservar documento</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="helper-text" id="opac-hold-doc">Seleccione el usuario que recogerá el ejemplar.</p>
+          <input type="hidden" name="docId" id="opac-hold-doc-id">
+          <div class="field">
+            <label class="form-label" for="opac-hold-patron">Usuario</label>
+            <select id="opac-hold-patron" name="patronId" class="form-select" required>
+              {{#each usuarios}}<option value="{{id}}">{{id}} — {{nombre}} ({{grupo}})</option>{{/each}}
+            </select>
+            <div class="invalid-feedback">Seleccione un usuario.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><span data-icon="bookmark"></span><span>Confirmar reserva</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="layer">
+  <div class="section-head">
+    <div><h2 class="section-title">Fichero de Autoridades (LCSH / VIAF / LCNAF)</h2></div>
+    <div class="field" style="min-width:260px;">
+      <label for="auth-filter">Filtrar encabezamiento</label>
+      <input id="auth-filter" class="form-control" type="search" placeholder="Materia, nombre o fuente" aria-label="Filtrar autoridades">
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-sm align-middle" id="auth-table">
+      <thead>
+        <tr><th>Encabezamiento</th><th>Fuente</th><th>Tag</th><th>URI</th><th class="num-col">Registros</th><th>Acción</th></tr>
+      </thead>
+      <tbody>
+        {{#each autoridades}}
+        <tr data-heading="{{heading}}">
+          <td><strong>{{heading}}</strong></td>
+          <td><span class="tag tag-gray">{{source}}</span></td>
+          <td class="mono-num">{{tag}}</td>
+          <td><a class="mono-num" href="{{uri}}" target="_blank" rel="noopener noreferrer">{{uri}}</a></td>
+          <td class="num-col">{{linkedBibs}}</td>
+          <td><button type="button" class="btn btn-secondary btn-compact" data-action="link-authority" data-authority="{{id}}">Vincular al registro</button></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

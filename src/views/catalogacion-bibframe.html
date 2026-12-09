@@ -1,0 +1,63 @@
+<div class="grid-2">
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Obra (bf:Work)</h2></div>
+      <span class="tag tag-purple">RDF</span>
+    </div>
+    <div class="d-flex flex-column gap-2">
+      <div><span class="mono-label">URI</span><span class="mono-num">{{bibframe.work.uri}}</span></div>
+      <div><span class="mono-label">rdfs:label</span><strong>{{bibframe.work.label}}</strong></div>
+      <div>
+        <span class="mono-label">Contribuciones</span>
+        {{#each bibframe.work.contributions}}
+        <div class="d-flex align-items-center gap-2 mb-1"><span class="tag tag-teal">{{role}}</span><span>{{label}}</span></div>
+        {{/each}}
+      </div>
+      <div>
+        <span class="mono-label">Materias (bf:subject)</span>
+        {{#each bibframe.work.subjects}}
+        <div class="mb-1">{{label}}{{#if uri}}<br><span class="mono-num helper-text">{{uri}}</span>{{/if}}</div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Instancia (bf:Instance)</h2></div>
+      <span class="tag">Publicación</span>
+    </div>
+    <div class="d-flex flex-column gap-2">
+      <div><span class="mono-label">URI</span><span class="mono-num">{{bibframe.instance.uri}}</span></div>
+      <div><span class="mono-label">Publicación</span><span>{{bibframe.instance.publication.place}} : {{bibframe.instance.publication.agent}}, {{bibframe.instance.publication.date}}</span></div>
+      <div><span class="mono-label">Extensión</span><span>{{bibframe.instance.extent}}</span></div>
+      <div><span class="mono-label">Edición</span><span>{{bibframe.instance.edition | default}}</span></div>
+      <div><span class="mono-label">ISBN</span><span class="mono-num">{{#each bibframe.instance.isbn}}{{this}} {{/each}}</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="section-head">
+    <div><h2 class="section-title">Serialización BIBFRAME 2.0 / RDF Turtle en Tiempo Real</h2></div>
+    <button type="button" class="btn btn-secondary btn-compact" data-action="copy-turtle"><span data-icon="copy"></span><span>Copiar Turtle</span></button>
+  </div>
+  <pre class="code-panel" id="turtle-panel" tabindex="0">{{turtle}}</pre>
+</div>
+
+<div class="layer">
+  <div class="section-head">
+    <div><h2 class="section-title">Ejemplares enlazados (bf:Item)</h2></div>
+    <span class="mono-label">{{bibframe.items | count}} EJEMPLARES</span>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>URI</th><th>Código de barras</th><th>Signatura</th><th>Sede</th><th>Estado</th></tr></thead>
+      <tbody>
+        {{#each bibframe.items}}
+        <tr><td class="mono-num">{{uri}}</td><td class="mono-num">{{barcode}}</td><td>{{callNumber}}</td><td>{{branch}}</td><td>{{status}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

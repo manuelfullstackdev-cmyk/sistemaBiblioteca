@@ -1,0 +1,97 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-primary" data-tab="new"><span data-icon="plus"></span><span>Nueva solicitud</span></button>
+  </div>
+</header>
+
+{{> module-kpis}}
+{{> module-tabs}}
+
+<div class="d-flex flex-column gap-3">
+  {{#if tabQueue}}
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Cola Activa de Transacciones ILL ({{total}})</h2></div>
+      <span class="mono-label">NCIP · ISO 18626 · RapidILL</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>ID</th><th>Dirección</th><th>Título</th><th>Socio</th><th>Protocolo</th><th>Formato</th><th>Estado</th><th>Acción</th></tr></thead>
+        <tbody>
+          {{#each solicitudes}}
+          <tr>
+            <td class="mono-num">{{id}}</td>
+            <td>{{{direccionTag}}}</td>
+            <td><strong>{{title}}</strong><br><span class="helper-text">{{iso18626Id}}</span></td>
+            <td>{{partner}}</td>
+            <td><span class="tag tag-gray">{{protocol}}</span></td>
+            <td>{{format}}</td>
+            <td>{{{estadoTag}}}</td>
+            <td>{{#if puedeAvanzar}}<button type="button" class="btn btn-secondary btn-compact" data-action="advance" data-ill="{{id}}">Avanzar flujo</button>{{else}}<span class="helper-text">Cerrada</span>{{/if}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabNew}}
+  <div class="grid-asymmetric">
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Nueva Solicitud Interbibliotecaria</h2></div><span class="tag">ISO 18626</span></div>
+      <form id="ill-form" class="row g-3" novalidate>
+        <div class="col-12">
+          <label class="form-label" for="ill-title">Título solicitado</label>
+          <input id="ill-title" name="title" class="form-control" required minlength="4" placeholder="Título del artículo o monografía">
+          <div class="invalid-feedback">Indique el título solicitado.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="ill-partner">Institución socia</label>
+          <select id="ill-partner" name="partner" class="form-select" required>
+            <option value="Universidad Complutense Madrid">Universidad Complutense Madrid</option>
+            <option value="MOBIUS Consortium (Missouri)">MOBIUS Consortium (Missouri)</option>
+            <option value="Boston Library Consortium (ReShare)">Boston Library Consortium (ReShare)</option>
+            <option value="Red CSUC Cataluña">Red CSUC Cataluña</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="ill-protocol">Protocolo</label>
+          <select id="ill-protocol" name="protocol" class="form-select" required>
+            <option value="ISO 18626">ISO 18626</option>
+            <option value="NCIP v2.02">NCIP v2.02</option>
+            <option value="RapidILL">RapidILL</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="ill-format">Formato</label>
+          <select id="ill-format" name="format" class="form-select" required>
+            <option value="Copia Digital">Copia Digital</option>
+            <option value="Préstamo Físico">Préstamo Físico</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="ill-direction">Dirección</label>
+          <select id="ill-direction" name="direction" class="form-select" required>
+            <option value="Solicitante">Solicitante</option>
+            <option value="Prestamista">Prestamista</option>
+          </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button type="submit" class="btn btn-primary"><span data-icon="send"></span><span>Enviar solicitud</span></button>
+          <button type="button" class="btn btn-ghost" data-tab="queue">Ver cola</button>
+        </div>
+      </form>
+    </div>
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Trama ISO 18626 de referencia</h2></div></div>
+      <pre class="code-panel" tabindex="0">{{isoPreview}}</pre>
+      <p class="helper-text mt-2 mb-0">La solicitud se registra con identificador local y de mensaje; el estado avanza por el flujo NCIP.</p>
+    </div>
+  </div>
+  {{/if}}
+</div>

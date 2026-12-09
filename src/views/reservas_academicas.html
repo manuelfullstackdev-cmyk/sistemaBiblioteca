@@ -1,0 +1,52 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-primary" data-action="new-course"><span data-icon="plus"></span><span>Vincular curso</span></button>
+  </div>
+</header>
+
+{{> module-kpis}}
+
+<div class="grid-3">
+  {{#each cursos}}
+  <article class="layer d-flex flex-column gap-2">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <span class="mono-label">{{code}}</span>
+        <h2 class="section-title">{{course}}</h2>
+      </div>
+      {{#if activo}}<span class="tag tag-green">Activo</span>{{else}}<span class="tag tag-warn">Pausado</span>{{/if}}
+    </div>
+    <p class="helper-text mb-0">{{instructor}} · {{students}} estudiantes · {{lti}}</p>
+    <div class="border-top pt-2">
+      <span class="mono-label">Material reservado</span>
+      <p class="mb-1">{{materialTitle}}</p>
+      <span class="tag tag-teal">{{accessMode}}</span>
+    </div>
+    <div class="d-flex justify-content-between mt-auto pt-2 border-top">
+      <div><span class="mono-label">Coste unitario</span><span class="mono-num">{{unitCost | money}}</span></div>
+      <div class="text-end"><span class="mono-label">Ahorro estimado</span><span class="mono-num">{{ahorro | money}}</span></div>
+    </div>
+    <button type="button" class="btn btn-secondary btn-compact mt-2" data-action="cycle-access" data-course="{{code}}">Cambiar modo de acceso</button>
+  </article>
+  {{/each}}
+</div>
+
+<div class="layer">
+  <div class="section-head"><div><h2 class="section-title">Bibliografía de Asignaturas y Licencias de Curso</h2></div></div>
+  <div class="table-wrap">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Curso</th><th>Instructor</th><th class="num-col">Estudiantes</th><th>Material</th><th>Acceso</th><th class="num-col">Ahorro</th></tr></thead>
+      <tbody>
+        {{#each cursos}}
+        <tr><td><strong>{{code}}</strong> · {{course}}</td><td>{{instructor}}</td><td class="num-col">{{students}}</td><td>{{materialTitle}}</td><td><span class="tag tag-gray">{{accessMode}}</span></td><td class="num-col">{{ahorro | money}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{{> reservas-nueva-modal}}

@@ -1,0 +1,117 @@
+<div class="grid-asymmetric">
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Mostrador de Préstamos, Devoluciones y Renovaciones</h2></div>
+      <span class="tag">Motor de Reglas Activo</span>
+    </div>
+    <div class="form-row" style="margin-bottom:var(--space-md);">
+      <div class="field">
+        <label for="circ-patron-id">Usuario / Carné</label>
+        <select id="circ-patron-id" name="patronId" class="form-select" required>
+          {{#each usuarios}}
+          <option value="{{id}}">{{id}} — {{nombre}} ({{estado}})</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="field">
+        <label for="circ-item-barcode">Ejemplar (Código de Barras / RFID)</label>
+        <select id="circ-item-barcode" name="barcode" class="form-select" required>
+          {{#each ejemplares}}
+          <option value="{{barcode}}">{{barcode}} — {{tituloCorto}} [{{estado}}]</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-primary" data-action="checkout">
+        <span data-icon="log-out"></span><span>Registrar Préstamo</span>
+      </button>
+      <button type="button" class="btn btn-secondary" data-action="checkin">
+        <span data-icon="log-in"></span><span>Procesar Devolución</span>
+      </button>
+      <button type="button" class="btn btn-ghost" data-action="renew">
+        <span data-icon="refresh-cw"></span><span>Renovar (+14 días)</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Sanciones y Bloqueos de Usuarios</h2></div>
+      <span class="mono-label">{{conIncidencia}} CON INCIDENCIA</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Usuario</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="num-col">Sanción</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each sanciones}}
+          <tr>
+            <td><strong>{{nombre}}</strong><br><span class="mono-label">{{id}} · {{grupo}}</span></td>
+            <td>{{{estadoTag}}}</td>
+            <td class="num-col">{{multa | money}}</td>
+            <td>
+              {{#if tieneDeuda}}
+              <button type="button" class="btn btn-secondary btn-compact" data-action="clear-fine" data-patron="{{id}}">Saldar / Desbloquear</button>
+              {{else}}
+              <span class="helper-text">Sin deuda</span>
+              {{/if}}
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="section-head">
+    <div>
+      <h2 class="section-title">Inventario en Circulación (<span data-role="inventory-count">{{totalEjemplares}}</span> ejemplares en vista)</h2>
+    </div>
+    <div class="field" style="min-width:220px;">
+      <label for="circ-filter-status">Filtrar por estado</label>
+      <select id="circ-filter-status" class="form-select" data-role="status-filter">
+        <option value="ALL">Todos los estados</option>
+        <option value="Disponible">Disponible</option>
+        <option value="Prestado">Prestado</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-sm align-middle" id="circ-items-table">
+      <thead>
+        <tr>
+          <th scope="col">Código Barras</th>
+          <th scope="col">Título</th>
+          <th scope="col">Tipo Material</th>
+          <th scope="col">Sede</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Vencimiento / Prestatario</th>
+          <th scope="col" class="num-col">Renov.</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each inventario}}
+        <tr data-status="{{estado}}">
+          <td class="mono-num">{{barcode}}</td>
+          <td><strong>{{titulo}}</strong><br><span class="helper-text">{{signatura}}</span></td>
+          <td>{{material}}</td>
+          <td>{{{sedeTag}}}</td>
+          <td>{{{estadoTag}}}</td>
+          <td>{{#if vencimiento}}<span class="mono-num">{{vencimiento}}</span> · {{prestatario}}{{else}}En estantería{{/if}}</td>
+          <td class="num-col">{{renovaciones}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  <p class="helper-text mt-2 mb-0">{{aviso}}</p>
+</div>

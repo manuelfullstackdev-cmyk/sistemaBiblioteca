@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.chrome-profile/
+.chrome-lsp/
+tests/build/
+coverage/
+*.log
+.DS_Store

@@ -1,0 +1,57 @@
+<div class="layer">
+  <div class="section-head">
+    <div><h2 class="section-title">Cola de Reservas Cruzadas Multisede con Prioridad</h2></div>
+    <button type="button" class="btn btn-primary btn-compact" data-action="new-hold">
+      <span data-icon="plus"></span><span>Nueva Reserva Rápida</span>
+    </button>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr>
+          <th scope="col">ID Reserva</th>
+          <th scope="col">Prioridad</th>
+          <th scope="col">Título Solicitado</th>
+          <th scope="col">Usuario y Categoría</th>
+          <th scope="col">Sede Recogida</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Gestión</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each reservas}}
+        <tr>
+          <td class="mono-num">{{id}}</td>
+          <td class="num-col">{{{prioridadTag}}}</td>
+          <td><strong>{{titulo}}</strong></td>
+          <td>{{usuario}}<br><span class="mono-label">{{grupo}}</span></td>
+          <td>{{{sedeTag}}}</td>
+          <td>{{{estadoTag}}}</td>
+          <td class="d-flex gap-1 flex-wrap">
+            {{#if puedeListo}}
+            <button type="button" class="btn btn-secondary btn-compact" data-action="hold-ready" data-hold="{{id}}">Marcar listo</button>
+            {{/if}}
+            {{#if puedeCompletar}}
+            <button type="button" class="btn btn-primary btn-compact" data-action="hold-fulfill" data-hold="{{id}}">Completar</button>
+            {{/if}}
+            {{#if puedeCancelar}}
+            <button type="button" class="btn btn-ghost btn-compact" data-action="hold-cancel" data-hold="{{id}}">Cancelar</button>
+            {{/if}}
+          </td>
+        </tr>
+        {{/each}}
+        {{#if sinReservas}}
+        <tr>
+          <td colspan="7">
+            <div class="state-block">
+              <strong>Sin reservas en cola</strong>
+              <p class="helper-text mb-0">Cree una reserva para probar la priorización multisede.</p>
+            </div>
+          </td>
+        </tr>
+        {{/if}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{> circulacion-reserva-modal}}

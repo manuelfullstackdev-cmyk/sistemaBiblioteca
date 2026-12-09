@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-09T19:50:36.798Z",
+  "routes": [
+    {
+      "route": "circulacion",
+      "title": "Circulación Avanzada",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "catalogacion",
+      "title": "Catalogación MARC21 / BIBFRAME",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "adquisiciones",
+      "title": "Adquisiciones & EDI",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "usuarios",
+      "title": "Usuarios, RBAC y GDPR",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "opac",
+      "title": "Descubrimiento OPAC con IA",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "analiticas",
+      "title": "Analíticas y Reportes",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "ill",
+      "title": "Préstamo ILL / NCIP / ISO 18626",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "seriadas",
+      "title": "Control de Seriadas",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "reservas_academicas",
+      "title": "Reservas Académicas",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "repositorio",
+      "title": "Repositorio OAIS",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "conectores",
+      "title": "Conectores Hardware y Protocolos",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    },
+    {
+      "route": "consorcio",
+      "title": "Consorcio y Multisede",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "errorState": false,
+      "kpis": 4,
+      "consoleErrors": []
+    }
+  ],
+  "errors": [],
+  "interactions": [
+    {
+      "name": "checkout disponible",
+      "toast": "Préstamo autorizado por 21 días (3 renovaciones)."
+    },
+    {
+      "name": "vista reservas",
+      "ok": true
+    },
+    {
+      "name": "bibframe turtle",
+      "ok": true
+    },
+    {
+      "name": "opac búsqueda",
+      "results": 1
+    },
+    {
+      "name": "analiticas charts",
+      "canvases": 3
+    },
+    {
+      "name": "sip2 exchange",
+      "ok": true
+    },
+    {
+      "name": "consoleErrors",
+      "consoleErrors": []
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "routes": [
+      {
+        "route": "circulacion",
+        "overflow": false
+      },
+      {
+        "route": "catalogacion",
+        "overflow": false
+      },
+      {
+        "route": "usuarios",
+        "overflow": false
+      },
+      {
+        "route": "opac",
+        "overflow": false
+      },
+      {
+        "route": "consorcio",
+        "overflow": false
+      }
+    ]
+  }
+}

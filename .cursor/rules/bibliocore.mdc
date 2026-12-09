@@ -1,0 +1,6 @@
+---
+description: Convenciones de Bibliocore LSP
+globs: ["**/*.ts", "**/*.html", "**/*.css"]
+---
+
+Lee `AGENTS.md` y `README.md` antes de editar. El markup vive en `src/views/*.html`; no concatenes HTML en TypeScript. Usa Bootstrap 5 y validación nativa. Ejecuta `npm run typecheck`, `npm test` y `npm run qa`.

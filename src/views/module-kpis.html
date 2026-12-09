@@ -1,0 +1,9 @@
+<div class="kpi-grid">
+  {{#each kpis}}
+  <div class="kpi-tile{{#if key}} is-key{{/if}}">
+    <span class="mono-label">{{label}}</span>
+    <span class="key-value">{{value}}</span>
+    <span class="kpi-delta">{{helper}}</span>
+  </div>
+  {{/each}}
+</div>

@@ -1,0 +1,66 @@
+<div class="modal fade" id="course-modal" tabindex="-1" aria-labelledby="course-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="course-form" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title" id="course-modal-title">Vincular curso y bibliografía</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="course-code">Código</label>
+              <input id="course-code" name="code" class="form-control" required pattern="[A-Z]{3}-[0-9]{3}" placeholder="INF-302">
+              <div class="invalid-feedback">Formato ABC-123.</div>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="course-name">Nombre del curso</label>
+              <input id="course-name" name="course" class="form-control" required minlength="5">
+              <div class="invalid-feedback">Indique el nombre del curso.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="course-instructor">Instructor</label>
+              <input id="course-instructor" name="instructor" class="form-control" required>
+              <div class="invalid-feedback">Indique el instructor.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="course-students">Estudiantes</label>
+              <input id="course-students" name="students" class="form-control" type="number" min="1" max="500" required>
+              <div class="invalid-feedback">Entre 1 y 500.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="course-lti">LTI</label>
+              <select id="course-lti" name="lti" class="form-select">
+                <option>Moodle LTI 1.3</option>
+                <option>Canvas LTI 1.3</option>
+                <option>Blackboard LTI</option>
+              </select>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label" for="course-material">Material</label>
+              <input id="course-material" name="materialTitle" class="form-control" required>
+              <div class="invalid-feedback">Indique el material reservado.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="course-access">Modo de acceso</label>
+              <select id="course-access" name="accessMode" class="form-select">
+                <option value="E-book Ilimitado">E-book Ilimitado</option>
+                <option value="OER Abierto">OER Abierto</option>
+                <option value="Reserva 2h (6 ej.)">Reserva 2h (6 ej.)</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="course-cost">Coste unitario (EUR)</label>
+              <input id="course-cost" name="unitCost" class="form-control" type="number" min="1" step="0.5" required>
+              <div class="invalid-feedback">Indique el coste unitario.</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary"><span data-icon="graduation-cap"></span><span>Vincular curso</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

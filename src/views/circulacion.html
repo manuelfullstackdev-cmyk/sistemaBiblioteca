@@ -1,0 +1,35 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-secondary" data-tab="policies">
+      <span data-icon="sliders-horizontal"></span><span>Reglas de Préstamo</span>
+    </button>
+  </div>
+</header>
+
+<div class="kpi-grid">
+  {{#each kpis}}
+  <div class="kpi-tile{{#if key}} is-key{{/if}}">
+    <span class="mono-label">{{label}}</span>
+    <span class="key-value">{{value}}</span>
+    <span class="kpi-delta">{{helper}}</span>
+  </div>
+  {{/each}}
+</div>
+
+<nav class="tab-bar" aria-label="Vistas del módulo">
+  {{#each tabs}}
+  <button type="button" class="tab-btn{{#if active}} is-active{{/if}}" data-tab="{{id}}" aria-pressed="{{active}}">
+    {{label}}{{#if badge}} ({{badge}}){{/if}}
+  </button>
+  {{/each}}
+</nav>
+
+<div class="d-flex flex-column gap-3">
+  {{#if tabDesk}}{{> circulacion-mostrador}}{{/if}}
+  {{#if tabHolds}}{{> circulacion-reservas}}{{/if}}
+  {{#if tabPolicies}}{{> circulacion-politicas}}{{/if}}
+</div>

@@ -1,0 +1,122 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-secondary" data-action="gdpr-sweep">
+      <span data-icon="shield-check"></span><span>Ejecutar barrido GDPR</span>
+    </button>
+  </div>
+</header>
+
+{{> module-kpis}}
+{{> module-tabs}}
+
+<div class="d-flex flex-column gap-3">
+  {{#if tabDirectory}}
+  <div class="layer">
+    <div class="section-head">
+      <div><h2 class="section-title">Directorio de Usuarios y Cumplimiento GDPR / Privacidad</h2></div>
+      <div class="field" style="min-width:280px;">
+        <label for="user-filter">Buscar por nombre, carné o grupo</label>
+        <input id="user-filter" class="form-control" type="search" placeholder="PAT-2026-084, Lucía, Docente…" aria-label="Filtrar usuarios">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle" id="users-table">
+        <thead><tr><th>Carné / Usuario</th><th>Grupo</th><th>Sede</th><th>Estado</th><th class="num-col">Sanción</th><th>GDPR</th><th>Acciones</th></tr></thead>
+        <tbody>
+          {{#each usuarios}}
+          <tr data-search="{{busqueda}}">
+            <td><strong>{{nombre}}</strong><br><span class="mono-label">{{id}} · {{email}}</span></td>
+            <td>{{grupo}}</td>
+            <td>{{{sedeTag}}}</td>
+            <td>{{{estadoTag}}}</td>
+            <td class="num-col">{{multa | money}}</td>
+            <td>{{{gdprTag}}}</td>
+            <td class="d-flex gap-1 flex-wrap">
+              <button type="button" class="btn btn-secondary btn-compact" data-action="export-sar" data-patron="{{id}}">Exportar SAR</button>
+              {{#if puedeAnonimizar}}<button type="button" class="btn btn-ghost btn-compact" data-action="anonymize" data-patron="{{id}}">Anonimizar</button>{{/if}}
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabRbac}}
+  <div class="layer">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Matriz Interactiva de Permisos por Rol (RBAC)</h2>
+        <p class="helper-text">Cada casilla concede o revoca una capacidad de módulo; el cambio se audita y se aplica a la navegación.</p>
+      </div>
+      <span class="tag tag-purple">RBAC declarativo</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr><th>Capacidad</th>{{#each roles}}<th>{{label}}</th>{{/each}}</tr>
+        </thead>
+        <tbody>
+          {{#each matriz}}
+          <tr>
+            <td><strong>{{label}}</strong><br><span class="helper-text">{{description}}</span></td>
+            {{#each celdas}}
+            <td><input class="form-check-input" type="checkbox" data-role="{{role}}" data-capability="{{capability}}" {{#if checked}}checked{{/if}} aria-label="{{label}} para {{roleLabel}}"></td>
+            {{/each}}
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabGdpr}}
+  <div class="grid-2">
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Consentimiento y minimización</h2></div></div>
+      <div class="d-flex flex-column gap-3">
+        <div class="d-flex justify-content-between"><span>Perfiles anonimizados</span><strong class="mono-num">{{anonimizados}} / {{totalUsuarios}}</strong></div>
+        <div>{{{barraGdpr}}}</div>
+        <p class="helper-text mb-0">Los datos de contacto se sustituyen por alias; los préstamos cerrados pierden la referencia al usuario tras el barrido.</p>
+        <button type="button" class="btn btn-secondary" data-action="gdpr-sweep">Ejecutar barrido ahora</button>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="section-head"><div><h2 class="section-title">Base legal y retención</h2></div></div>
+      <div class="table-wrap">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Actividad</th><th>Base legal</th><th>Retención</th></tr></thead>
+          <tbody>
+            <tr><td>Préstamos y reservas</td><td>Ejecución de contrato</td><td>5 años</td></tr>
+            <tr><td>Multas y sanciones</td><td>Obligación legal</td><td>4 años</td></tr>
+            <tr><td>Logs de acceso SSO</td><td>Interés legítimo</td><td>12 meses</td></tr>
+            <tr><td>Consentimiento de marketing</td><td>Consentimiento</td><td>Revocable</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if tabAudit}}
+  <div class="layer">
+    <div class="section-head"><div><h2 class="section-title">Registro de Auditoría (Audit Log)</h2></div><span class="mono-label">{{logs | count}} EVENTOS</span></div>
+    <div class="table-wrap">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Fecha / hora</th><th>Actor</th><th>Acción</th><th>Detalle</th><th>Nivel</th></tr></thead>
+        <tbody>
+          {{#each logs}}
+          <tr><td class="mono-num">{{at}}</td><td>{{actor}}</td><td><span class="tag tag-gray">{{action}}</span></td><td>{{detail}}</td><td>{{{levelTag}}}</td></tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {{/if}}
+</div>

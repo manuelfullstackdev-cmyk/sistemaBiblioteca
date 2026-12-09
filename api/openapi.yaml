@@ -1,0 +1,233 @@
+openapi: 3.0.3
+info:
+  title: Bibliocore LSP API
+  description: Contrato de la consola ILS/LSP (circulación, catálogo, adquisiciones y descubrimiento).
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /session:
+    get:
+      summary: Sesión y permisos del perfil activo
+      responses:
+        '200':
+          description: Sesión activa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionEnvelope'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /circulation/desk:
+    get:
+      summary: Datos del mostrador de circulación
+      responses:
+        '200':
+          description: Mostrador
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskEnvelope'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /circulation/checkout:
+    post:
+      summary: Registra un préstamo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '200':
+          description: Préstamo creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutEnvelope'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /catalog/records:
+    get:
+      summary: Registros MARC21 y autoridades
+      responses:
+        '200':
+          description: Catálogo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogEnvelope'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  responses:
+    Unauthorized:
+      description: Falta autenticación
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    ValidationError:
+      description: Regla de negocio o validación
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    ServerError:
+      description: Error interno
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+  schemas:
+    ApiMeta:
+      type: object
+      required: [requestId, timestamp]
+      properties:
+        requestId: { type: string }
+        timestamp: { type: string, format: date-time }
+        total: { type: integer }
+    Patron:
+      type: object
+      required: [id, name, group, status, fines]
+      properties:
+        id: { type: string, example: PAT-2026-084 }
+        name: { type: string }
+        group:
+          type: string
+          enum: [Docente Investigador, Estudiante Posgrado, Estudiante Grado, Investigador Externo]
+        status:
+          type: string
+          enum: [Activo, Bloqueado, Suspendido, Expirado]
+        fines: { type: number, minimum: 0 }
+    Item:
+      type: object
+      required: [id, bibId, barcode, title, status]
+      properties:
+        id: { type: string }
+        bibId: { type: string }
+        barcode: { type: string, minLength: 8, maxLength: 20 }
+        title: { type: string }
+        status:
+          type: string
+          enum: [Disponible, Prestado, Reservado, En tránsito, Dañado, Perdido]
+        dueDate: { type: string, nullable: true }
+    Loan:
+      type: object
+      required: [id, itemId, patronId, checkoutDate, dueDate, renewals]
+      properties:
+        id: { type: string }
+        itemId: { type: string }
+        patronId: { type: string }
+        checkoutDate: { type: string, format: date }
+        dueDate: { type: string, format: date }
+        checkinDate: { type: string, nullable: true }
+        renewals: { type: integer, minimum: 0 }
+    Hold:
+      type: object
+      required: [id, bibId, patronId, priority, pickupBranch, status]
+      properties:
+        id: { type: string }
+        bibId: { type: string }
+        patronId: { type: string }
+        priority: { type: integer, minimum: 1 }
+        pickupBranch:
+          type: string
+          enum: [CEN, CIE, SAL, HEM]
+        status:
+          type: string
+          enum: [En espera, Listo para recogida, Cumplida, Cancelada]
+    Policy:
+      type: object
+      required: [group, material, loanDays, maxRenewals, finePerDay, graceDays, maxLoans]
+      properties:
+        group: { type: string }
+        material: { type: string }
+        loanDays: { type: integer, minimum: 1 }
+        maxRenewals: { type: integer, minimum: 0 }
+        finePerDay: { type: number, minimum: 0 }
+        graceDays: { type: integer, minimum: 0 }
+        maxLoans: { type: integer, minimum: 1 }
+    DeskResponse:
+      type: object
+      required: [patrons, items, loans, holds, policies]
+      properties:
+        patrons:
+          type: array
+          items: { $ref: '#/components/schemas/Patron' }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/Item' }
+        loans:
+          type: array
+          items: { $ref: '#/components/schemas/Loan' }
+        holds:
+          type: array
+          items: { $ref: '#/components/schemas/Hold' }
+        policies:
+          type: array
+          items: { $ref: '#/components/schemas/Policy' }
+    CheckoutRequest:
+      type: object
+      required: [patronId, barcode]
+      properties:
+        patronId: { type: string }
+        barcode: { type: string, minLength: 8, maxLength: 20 }
+    CheckoutResponse:
+      type: object
+      required: [loan, dueDate]
+      properties:
+        loan: { $ref: '#/components/schemas/Loan' }
+        dueDate: { type: string, format: date }
+        warnings:
+          type: array
+          items: { type: string }
+    SessionEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          properties:
+            state: { type: object }
+            permissions: { type: object }
+        meta: { $ref: '#/components/schemas/ApiMeta' }
+    DeskEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/DeskResponse' }
+        meta: { $ref: '#/components/schemas/ApiMeta' }
+    CheckoutEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data: { $ref: '#/components/schemas/CheckoutResponse' }
+        meta: { $ref: '#/components/schemas/ApiMeta' }
+    CatalogEnvelope:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: object
+          properties:
+            records: { type: array, items: { type: object } }
+            authorities: { type: array, items: { type: object } }
+        meta: { $ref: '#/components/schemas/ApiMeta' }
+    ErrorEnvelope:
+      type: object
+      required: [error, meta]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [bad_request, unauthorized, not_found, validation_failed, item_unavailable, patron_blocked, internal_error]
+            message: { type: string }
+            details: { type: object }
+        meta: { $ref: '#/components/schemas/ApiMeta' }

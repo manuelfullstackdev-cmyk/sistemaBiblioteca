@@ -1,0 +1,65 @@
+<header class="module-head">
+  <div>
+    <span class="mono-label">Módulo {{index}} · {{eyebrow}}</span>
+    <h1 class="module-head-title">{{{title}}}</h1>
+  </div>
+  <div class="module-actions">
+    <button type="button" class="btn btn-secondary" data-action="export-csv"><span data-icon="download"></span><span>Exportar CSV</span></button>
+  </div>
+</header>
+
+{{> module-kpis}}
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="layer h-100">
+      <div class="section-head">
+        <div><h2 class="section-title">Tendencia Mensual de Uso (Físico vs. E-Resources)</h2></div>
+        <span class="mono-label">2026 · 12 MESES</span>
+      </div>
+      <div class="chart-box"><canvas id="chart-trend" role="img" aria-label="Tendencia mensual de circulación física y electrónica"></canvas></div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="layer h-100">
+      <div class="section-head"><div><h2 class="section-title">Distribución por Tipo de Material</h2></div></div>
+      <div class="chart-box"><canvas id="chart-materials" role="img" aria-label="Distribución de ejemplares por tipo de material"></canvas></div>
+    </div>
+  </div>
+  <div class="col-xl-7">
+    <div class="layer h-100">
+      <div class="section-head"><div><h2 class="section-title">Uso por Sede del Consorcio</h2></div></div>
+      <div class="chart-box"><canvas id="chart-branches" role="img" aria-label="Préstamos por sede"></canvas></div>
+    </div>
+  </div>
+  <div class="col-xl-5">
+    <div class="layer h-100">
+      <div class="section-head"><div><h2 class="section-title">Benchmark de Satisfacción ILS</h2></div><span class="mono-label">LIBRARY TECHNOLOGY REPORTS</span></div>
+      <div class="table-wrap">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Plataforma</th><th class="num-col">Satisfacción</th><th class="num-col">Adopción</th></tr></thead>
+          <tbody>
+            {{#each benchmark}}
+            <tr><td><strong>{{vendor}}</strong></td><td class="num-col">{{satisfaction}} / 5</td><td class="num-col">{{adoption}} %</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+      <p class="helper-text mt-2 mb-0">Bibliocore se sitúa en 4,4/5 con una adopción simulada del 69 % en el consorcio.</p>
+    </div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="section-head"><div><h2 class="section-title">Indicadores operativos del periodo</h2></div></div>
+  <div class="table-wrap">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Sede</th><th class="num-col">Ejemplares</th><th class="num-col">Usuarios</th><th class="num-col">Préstamos históricos</th><th class="num-col">Participación</th></tr></thead>
+      <tbody>
+        {{#each sedes}}
+        <tr><td>{{branch}}</td><td class="num-col">{{items}}</td><td class="num-col">{{patrons}}</td><td class="num-col">{{loans}}</td><td class="num-col">{{share}} %</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

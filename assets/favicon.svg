@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Bibliocore LSP">
+  <rect width="32" height="32" fill="#161616"/>
+  <rect x="7" y="6" width="3" height="20" fill="#0f62fe"/>
+  <rect x="12" y="6" width="3" height="20" fill="#f4f4f4"/>
+  <rect x="17" y="6" width="3" height="20" fill="#f4f4f4"/>
+  <path d="M22 8l4 1v17l-4-1z" fill="#0f62fe"/>
+</svg>
