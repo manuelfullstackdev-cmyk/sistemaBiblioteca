@@ -12,7 +12,7 @@ tests/                      pruebas de dominio, store y accesibilidad
 docs/                       guías de personalización, integración y entrega
 shots/                      capturas de las 12 rutas
 api/openapi.yaml            contrato OpenAPI
-dist/                       no se usa: el paquete abre directo desde index.html
+dist/                       bundle compilado que consume index.html
 ```
 
 ## Requisitos
@@ -41,12 +41,16 @@ También puede abrir `index.html` con doble clic. El ZIP de entrega debe conserv
 
 ## Despliegue
 
-El sitio es estático. Publique la raíz del proyecto en GitHub Pages, Netlify, Vercel, Cloudflare Pages o un bucket S3. No requiere reescrituras: las rutas son hash (`#/circulacion`).
+El sitio es estático y ya está publicado en GitHub Pages: <https://manuelfullstackdev-cmyk.github.io/sistemaBiblioteca/> (repositorio `manuelfullstackdev-cmyk/sistemaBiblioteca`, rama `main`, raíz del proyecto).
 
 ```bash
 npm run build
-# subir index.html, assets/ y src/ (o solo dist si genera una copia)
+git add -A && git commit -m "build: publicar" && git push origin main
 ```
+
+GitHub Pages sirve `index.html`, `dist/` y `assets/` tal cual, sin compilar. No requiere reescrituras: las rutas son hash (`#/circulacion`). `.nojekyll` desactiva Jekyll, `404.html` cubre rutas escritas sin `#`, y `robots.txt`/`sitemap.xml` declaran la URL indexable.
+
+La misma carpeta puede publicarse en Netlify, Vercel, Cloudflare Pages o un bucket S3 sin cambios.
 
 ## Licencia
 

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Publicación en GitHub Pages documentada: URL viva, origen (`main` / raíz), flujo `npm run build` + push y tabla de datos del despliegue en `README.md` y `docs/handoff.md`.
+- Añadidos `404.html` (autocontenida, `noindex`, enlace absoluto de recuperación y `prefers-reduced-motion`), `robots.txt`, `sitemap.xml` y `.nojekyll` para el sitio estático.
+- Metadatos sociales en `index.html` (`canonical`, Open Graph, `twitter:card`) y tarjeta `assets/og-cover.png` de 1200×630.
 - Estados del carné centralizados en `PATRON_STATUS` (`src/domain/constants.ts`) con `satisfies Record<PatronStatus, PatronStatus>`: dominio, store, escáner global y módulos de Circulación y Usuarios ya no comparan literales como `'Bloqueado'`.
 - Helper `isBlockingPatronStatus()` para el bloqueo por sanción (`Bloqueado` + `Suspendido`).
 - `statusTone()` (`src/ui/components.ts`) deriva de `STATUS_TONES` en lugar de mantener cuatro listas duplicadas; `Devuelto` pasa a tono verde.

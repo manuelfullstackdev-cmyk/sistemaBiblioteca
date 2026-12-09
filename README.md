@@ -4,6 +4,8 @@ Consola funcional para gestión bibliotecaria **ILS / LSP** multisede: circulaci
 
 Reconstruida desde el mockup de referencia con **Bootstrap 5.3**, **TypeScript estricto** y una capa de datos mock tipada. Versión **1.0.0**.
 
+**Demo en vivo (GitHub Pages):** [https://manuelfullstackdev-cmyk.github.io/sistemaBiblioteca/](https://manuelfullstackdev-cmyk.github.io/sistemaBiblioteca/) — repositorio [manuelfullstackdev-cmyk/sistemaBiblioteca](https://github.com/manuelfullstackdev-cmyk/sistemaBiblioteca), rama `main`, raíz del proyecto.
+
 ![Mostrador de circulación](shots/circulacion.png)
 
 ## Ejecutar
@@ -25,6 +27,31 @@ También puede abrir `index.html` directamente en Chrome o Edge: el bundle ya es
 | Error | `index.html?state=error.500` | Estado de error con reintento |
 | Lento | `index.html?state=slow` | Latencia de 2,4 s |
 | API real | `index.html?live=1` | La sesión se lee del API con validación del sobre |
+
+## Despliegue en GitHub Pages
+
+El sitio publicado es estático y no necesita backend: GitHub Pages sirve la **raíz de `main`** tal cual, con `dist/` y `assets/` ya compilados en el repositorio.
+
+| Dato | Valor |
+| --- | --- |
+| URL | `https://manuelfullstackdev-cmyk.github.io/sistemaBiblioteca/` |
+| Repositorio | `manuelfullstackdev-cmyk/sistemaBiblioteca` |
+| Origen en Pages | rama `main`, carpeta `/` (raíz) |
+| Build en Pages | ninguno: el bundle vive en `dist/` |
+
+Para publicar un cambio:
+
+```bash
+npm run build          # regenera plantillas + dist/app.js + assets/css/app.css
+git add -A && git commit -m "..." && git push origin main
+```
+
+- Las rutas de la consola son hash (`#/circulacion`), así que **no hacen falta reescrituras ni SPA fallback**; los enlaces profundos nunca llegan al servidor.
+- `.nojekyll` evita el procesado de Jekyll sobre carpetas y plantillas que no son Markdown.
+- `404.html` cubre las rutas escritas a mano (por ejemplo `/sistemaBiblioteca/circulacion` sin `#`); es autocontenida (CSS en línea y enlace absoluto) para funcionar en cualquier profundidad.
+- `robots.txt` y `sitemap.xml` declaran la única URL indexable del sitio.
+- La tarjeta social está en `assets/og-cover.png` (1200×630, < 50 KB) y se declara en `og:image` junto con `canonical`, `og:url`, `og:image:alt` y `twitter:card`.
+- Si prefieres que Pages compile en cada push, cambia el origen a **GitHub Actions** y añade un workflow `deploy-pages` con `npm run build`; hoy no es necesario porque `dist/` se commitea.
 
 ## Primer cambio
 
@@ -87,7 +114,7 @@ El cliente `src/api/client.ts` devuelve el sobre `{ data, meta }`, simula latenc
 npm run typecheck   # TypeScript estricto
 npm run views:check # cada vista/parcial referenciado y sin HTML en TS
 npm run build       # vistas + bundle
-npm test            # 29 pruebas de dominio, store, vistas y accesibilidad
+npm test            # 31 pruebas de dominio, store, vistas y accesibilidad
 npm run lint        # ESLint 9 + typescript-eslint
 npm run qa          # 12 rutas en Chrome, overflow, consola e interacciones
 npm run verify      # typecheck + views:check + build + test + lint
@@ -95,7 +122,7 @@ npm run verify      # typecheck + views:check + build + test + lint
 
 Resultados de la última pasada:
 
-- `npm test`: **29/29** pruebas.
+- `npm test`: **31/31** pruebas.
 - `npm run qa`: **12/12** rutas sin errores de consola; flujos de préstamo, reserva, BIBFRAME, OPAC, analíticas y SIP2 verificados.
 - Accesibilidad: `tests/accessibility.test.mjs` comprueba idioma, enlace de salto, etiquetas, `aria-live` y foco visible.
 - Responsive: QA a 1440×1000 y 390×844 sin overflow horizontal.
